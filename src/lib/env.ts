@@ -1,4 +1,6 @@
 import Constants from 'expo-constants'
+import * as Linking from 'expo-linking'
+import { Platform } from 'react-native'
 
 import { authCallbackFor, resolveSiteUrl } from './site-url'
 
@@ -27,7 +29,9 @@ export function siteUrl(): string {
   })
 }
 
+/** Web returns the Pages callback. Native returns the app scheme, for Expo later. */
 export function authRedirect(): string {
+  if (Platform.OS !== 'web') return Linking.createURL('auth/callback')
   return authCallbackFor({
     configured: process.env.EXPO_PUBLIC_SITE_URL,
     origin: typeof window !== 'undefined' ? window.location.origin : undefined,

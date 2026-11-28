@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Pressable, View } from 'react-native'
 
 import { friendlyAuthError } from '../auth/errors'
+import { useGoogleAuthEnabled } from '../auth/google'
 import { authRedirect } from '../lib/env'
 import { supabase } from '../lib/supabase'
 import { useAppTheme } from '../theme/ThemeProvider'
@@ -17,6 +18,7 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const title = mode === 'sign-in' ? 'Welcome back' : 'Create your account'
+  const google = useGoogleAuthEnabled()
 
   async function withBusy(task: () => Promise<void>) {
     setBusy(true)
@@ -39,7 +41,10 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         <Txt size={36} weight={700} serif>
           {title}
         </Txt>
-        <Txt color={colors.muted}>Use email, a magic link, or a provider button. Google and Apple work after they are enabled in Supabase.</Txt>
+        <Txt color={colors.muted}>Use your email and a password. A link in your inbox confirms a new account.</Txt>
+        {google ? (
+          <Button label="Continue with Google" variant="quiet" testID="google-auth" onPress={() => void startOAuth('google', setMessage)} />
+        ) : null}
         <Field label="Email" value={email} onChangeText={setEmail} keyboard="email-address" testID="email" placeholder="you@example.com" />
         <Field label="Password" value={password} onChangeText={setPassword} secure testID="password" placeholder="At least 8 characters" />
         {message ? (
@@ -76,12 +81,16 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
             })
           }
         />
-        <Button
-          label="Email me a sign-in link"
-          variant="quiet"
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Email me a sign-in link"
           disabled={busy}
           onPress={() =>
             void withBusy(async () => {
+              if (!email.includes('@')) {
+                setMessage('Enter the email address for the link.')
+                return
+              }
               const { error } = await supabase.auth.signInWithOtp({
                 email: email.trim(),
                 options: { emailRedirectTo: authRedirect() },
@@ -90,33 +99,28 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
               router.push('/magic-link-sent')
             })
           }
-        />
-        <View style={{ flexDirection: 'row', gap: 10 }}>
-          <View style={{ flex: 1 }}>
-            <Button label="Google" variant="quiet" onPress={() => void startOAuth('google', setMessage)} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Button label="Apple" variant="quiet" onPress={() => void startOAuth('apple', setMessage)} />
-          </View>
-        </View>
+          style={{ minHeight: 44, justifyContent: 'center' }}
+        >
+          <Txt weight={700} color={colors.accent}>Email me a link instead</Txt>
+        </Pressable>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
           {mode === 'sign-in' ? (
-            <Link href="/sign-up">
-              <Txt weight={700} color={colors.accent}>
-                Need an account?
-              </Txt>
+            <Link href="/sign-up" asChild>
+              <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+                <Txt weight={700} color={colors.accent}>Need an account?</Txt>
+              </Pressable>
             </Link>
           ) : (
-            <Link href="/sign-in">
-              <Txt weight={700} color={colors.accent}>
-                Already have one?
-              </Txt>
+            <Link href="/sign-in" asChild>
+              <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+                <Txt weight={700} color={colors.accent}>Already have one?</Txt>
+              </Pressable>
             </Link>
           )}
-          <Link href="/forgot-password">
-            <Txt weight={700} color={colors.accent}>
-              Forgot password
-            </Txt>
+          <Link href="/forgot-password" asChild>
+            <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Txt weight={700} color={colors.accent}>Forgot password</Txt>
+            </Pressable>
           </Link>
         </View>
         <ThemeSwitcher />
@@ -125,7 +129,7 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
   )
 }
 
-async function startOAuth(provider: 'google' | 'apple', setMessage: (value: string) => void) {
+async function startOAuth(provider: 'google', setMessage: (value: string) => void) {
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
     options: { redirectTo: authRedirect(), skipBrowserRedirect: false },

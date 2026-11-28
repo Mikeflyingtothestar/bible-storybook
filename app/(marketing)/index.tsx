@@ -66,7 +66,8 @@ const STEPS = [
 
 const FAQ = [
   { q: 'What is free?', a: 'The daily verse, a short teaching, morning and night prayer, one sleep story, a small journal, and five companion questions a day. Paid plans are not on sale.' },
-  { q: 'Is this a church or a denomination?', a: 'No. It is not a church, a denomination, or a substitute for a congregation. It does not speak for one tradition.' },
+  { q: 'Is this a church or a denomination?', a: 'No. It is not a church, a denomination, or a substitute for a congregation. A church of about 100 to 150 people can use the highest plan, Church, as a shared space when it opens. That plan is not included in Free, Monthly, Annual, or Family.' },
+  { q: 'What is the Church plan?', a: 'The highest plan. It is for one congregation: communities, prayer groups, sessions, and an admin view of counts only. It is a waitlist, not a checkout. Personal journals stay private.' },
   { q: 'What do you keep about me?', a: 'A journal is saved to your account only after you sign in and press save. Mood stays on this device. A waitlist email is stored with the plan name and cannot be read back in the app. A signed-in companion stores a daily count, not the question. Details are on the privacy page.' },
   { q: 'Is the companion a pastor or a therapist?', a: 'No. It quotes the bundled text and can be wrong. It is not a pastor, a therapist, or medical care. If you sound in distress, it points you to crisis lines.' },
   { q: 'Does it work offline?', a: 'A few chapters travel with the app: Genesis 1, Psalms 23 and 121, Matthew 6, John 1 and John 3, plus the sleep stories that use them. The rest of the library needs a connection. There is no offline download yet.' },
@@ -180,13 +181,23 @@ export default function LandingPage() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexGrow: 1, flexBasis: 280, minWidth: 0, gap: 8, maxWidth: 560 }}>
             <Txt size={40} weight={700} serif>Free for now</Txt>
-            <Txt color={colors.muted} style={{ lineHeight: 26 }}>The daily practice is free. Monthly, annual, and family plans are a waitlist, not a checkout. No weekly billing, and no trial that turns into a charge.</Txt>
+            <Txt color={colors.muted} style={{ lineHeight: 26 }}>The daily practice is free. Monthly, annual, and family plans are a waitlist. Church, for up to 150 people, is the highest plan and is the only one with groups. No weekly billing, and no trial that turns into a charge.</Txt>
           </View>
           <Link href="/pricing" asChild><Button label="See plans" /></Link>
         </View>
       </Band>
 
       <Band background={wash}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20, alignItems: 'center', justifyContent: 'space-between' }}>
+          <View style={{ flexGrow: 1, flexBasis: 280, minWidth: 0, gap: 8, maxWidth: 640 }}>
+            <Txt size={40} weight={700} serif>For churches</Txt>
+            <Txt color={colors.muted} style={{ lineHeight: 26 }}>A congregation of about 100 to 150 can share prayer, a reading plan, and a session. That lives on the Church plan, above Family. It is not billed yet.</Txt>
+          </View>
+          <Link href="/churches" asChild><Button label="For churches" /></Link>
+        </View>
+      </Band>
+
+      <Band background={colors.bg}>
         <Txt size={40} weight={700} serif>Questions</Txt>
         <View style={{ gap: 12, marginTop: 16 }}>
           {FAQ.map((item) => <Faq key={item.q} q={item.q} a={item.a} />)}

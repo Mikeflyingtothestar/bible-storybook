@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 const site = (process.env.EXPO_PUBLIC_SITE_URL || 'https://mikeflyingtothestar.github.io/bible-storybook').replace(/\/$/, '')
 const title = 'Bible Storybook — a few quiet minutes'
-const description = 'A few quiet minutes for a daily verse, prayer, sleep, and a private journal. Public-domain Bible text. No weekly billing.'
+const description = 'A few quiet minutes for a daily verse, prayer, sleep, and a private journal. Churches use a separate highest plan. Public-domain Bible text. No weekly billing.'
 
 export default function Root({ children }: { children: ReactNode }) {
   return (

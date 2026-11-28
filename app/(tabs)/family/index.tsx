@@ -72,7 +72,12 @@ export default function FamilyScreen() {
             </Txt>
           </Pressable>
         </Link>
-        <Txt color={colors.muted}>Each person keeps their own reading and journal. A family plan simply gathers those profiles in one home.</Txt>
+        <Txt color={colors.muted}>Each person keeps their own reading and journal. A family plan gathers profiles in one home. A church space is a different, higher plan.</Txt>
+        <Link href="/community" asChild>
+          <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Txt weight={700} color={colors.accent}>Church community</Txt>
+          </Pressable>
+        </Link>
         {message ? <Txt color={colors.muted}>{message}</Txt> : null}
         {!family.data?.group ? (
           <Card>
