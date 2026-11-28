@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { inlineQuotes, loadVersion, mismatches, sampleQuotes, storyReferences } from './check-quotes'
+import { blogKjvQuotes, inlineQuotes, loadVersion, mismatches, sampleQuotes, storyReferences } from './check-quotes'
 
 describe('scripture quotes match the bundled text', () => {
   const web = loadVersion('web')
@@ -18,6 +18,13 @@ describe('scripture quotes match the bundled text', () => {
     const problems = mismatches(hits, web)
     expect(problems, problems.map((item) => `${item.hit.file} ${item.hit.ref}`).join('\n')).toEqual([])
     expect(hits.length).toBeGreaterThan(150)
+  })
+
+  it('matches King James quotations in the blog', () => {
+    const hits = blogKjvQuotes()
+    const problems = mismatches(hits, kjv)
+    expect(problems, problems.map((item) => `${item.hit.ref}\n  got: ${item.hit.text}\n  expected: ${item.expected}`).join('\n')).toEqual([])
+    expect(hits.length).toBeGreaterThan(20)
   })
 
   it('points every story at a real World English Bible verse', () => {

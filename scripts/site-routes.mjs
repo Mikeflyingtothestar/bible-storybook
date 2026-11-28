@@ -47,6 +47,7 @@ function expand(route) {
       }).flat(),
     )
   }
+  if (route === '/blog/[slug]') return quotedSlugs('src/blog/catalog.ts').map((slug) => `/blog/${slug}`)
   if (route === '/stories/[slug]') return quotedSlugs('src/stories/catalog.ts').map((slug) => `/stories/${slug}`)
   if (route === '/bedtime/play/[slug]') return quotedSlugs('app/bedtime/index.tsx').map((slug) => `/bedtime/play/${slug}`)
   if (route.includes('[')) throw new Error(`No static pages for ${route}`)

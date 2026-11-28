@@ -90,11 +90,28 @@ export function storyReferences(): { file: string; ref: string }[] {
   }))
 }
 
+export function blogKjvQuotes(): QuoteHit[] {
+  const source = readFileSync(path.join(root, 'src/blog/catalog.ts'), 'utf8')
+  const hits: QuoteHit[] = []
+  const pattern = /"([^"]+)"\s*\(([^)]+),\s*KJV\)/g
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(source))) {
+    hits.push({ file: 'src/blog/catalog.ts', ref: (match[2] ?? '').trim(), text: (match[1] ?? '').replace(/\\'/g, "'") })
+  }
+  return hits
+}
+
+function scriptureMatches(quote: string, official: string): boolean {
+  const left = normalizeScripture(quote).replace(/[.,;:!?]+$/, '')
+  const right = normalizeScripture(official).replace(/[.,;:!?]+$/, '')
+  return left.length >= 12 && (right === left || right.includes(left))
+}
+
 export function mismatches(hits: QuoteHit[], version: Map<string, string>): { hit: QuoteHit; expected: string | null }[] {
   const problems: { hit: QuoteHit; expected: string | null }[] = []
   for (const hit of hits) {
     const expected = officialText(hit.ref, version)
-    if (!expected || normalizeScripture(expected) !== normalizeScripture(hit.text)) problems.push({ hit, expected })
+    if (!expected || !scriptureMatches(hit.text, expected)) problems.push({ hit, expected })
   }
   return problems
 }

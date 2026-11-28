@@ -206,7 +206,7 @@ export function ThemeSwitcher() {
     { id: 'system', label: 'System' },
     { id: 'light', label: 'Light' },
     { id: 'dark', label: 'Dark' },
-    { id: 'sepia', label: 'Sepia' },
+    { id: 'sepia', label: 'Vintage' },
   ]
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} accessibilityRole="radiogroup">

@@ -16,8 +16,12 @@ export default function TermsPage() {
             </Txt>
           </Pressable>
         </Link>
+        <Txt color={colors.muted}>Draft — under review. Last updated 29 November 2026. Not a final agreement.</Txt>
         <Txt size={36} weight={700} serif>
           Terms
+        </Txt>
+        <Txt>
+          Display prices, when shown, are Daily Bread at US$0, Still Waters at US$5.99 a month or US$39.99 a year, and Family Table at US$9.99 a month or US$79.99 a year. Fellowship is contact only. Nothing is charged yet. StarfetchX, Penang, Malaysia. mike@starfetchx.com.
         </Txt>
         <Txt>
           Bible Storybook is a quiet practice with Scripture underneath. It is not a church, a denomination, a pastor, or a therapist, and it is not a substitute for local community or medical care. The companion quotes a bundled text and can be wrong.

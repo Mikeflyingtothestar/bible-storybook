@@ -16,8 +16,12 @@ export default function PrivacyPage() {
             </Txt>
           </Pressable>
         </Link>
+        <Txt color={colors.muted}>Draft — under review. Last updated 29 November 2026. Not legal advice.</Txt>
         <Txt size={36} weight={700} serif>
           Privacy
+        </Txt>
+        <Txt>
+          StarfetchX, in Penang, Malaysia, operates Bible Storybook. Account data is stored in Supabase in Singapore. We do not sell personal data and we show no ads. Prayers, journal text, and mood can reveal religion or wellbeing. We treat them as sensitive and use them only to run the features you choose.
         </Txt>
         <Txt>
           Bible Storybook keeps an account, reading sessions, bookmarks, highlights, notes, and family membership in Supabase. Row-level security limits each signed-in person to their own rows. Friends and family see a streak or activity only when you choose that audience.
@@ -32,7 +36,7 @@ export default function PrivacyPage() {
           A signed-in companion stores how many questions you asked today, so the five-a-day limit holds if you switch devices. The wording of the question is not saved. Guest questions are counted only on this device.
         </Txt>
         <Txt>
-          We do not sell personal information. There are no ads. Child profiles are not part of this version. When they arrive, a parent will create them, we will store a consent time, and a child will not have an email address, friends, or a place to type messages.
+          We do not sell personal information. There are no ads. A family profile, when that plan is in use, is created by a parent. The current build does not give a child an email address, a friends list, or a place to message. Mood check-ins stay on this device. A signed-in companion stores a daily count, not the question. Contact messages are saved so we can reply, and the app cannot read them back.
         </Txt>
         <Txt>
           You can download a copy of your reading data from Settings, and you can ask to delete the account. Deletion runs through the delete-account function once it is deployed; until then the button explains that the request could not be completed.
