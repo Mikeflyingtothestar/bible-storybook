@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Confirm your email</title>
+</head>
+<body style="margin:0;padding:0;background:#F7F4EE;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F7F4EE;">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-radius:16px;">
+        <tr><td style="padding:32px 32px 8px;font-family:Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.3;color:#1C1917;">Confirm your email</td></tr>
+        <tr><td style="padding:8px 32px 16px;font-family:Georgia, 'Times New Roman', serif;font-size:16px;line-height:1.5;color:#5C564E;">Tap the button to confirm {{ .Email }} and open Bible Storybook. The link expires soon.</td></tr>
+        <tr><td style="padding:8px 32px 8px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <tr><td style="border-radius:999px;background:#0E6B56;">
+              <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 22px;font-family:Georgia, 'Times New Roman', serif;font-size:16px;color:#FFFFFF;text-decoration:none;">Confirm email</a>
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:16px 32px 32px;font-family:Georgia, 'Times New Roman', serif;font-size:13px;line-height:1.5;color:#5C564E;">If you did not create an account, you can ignore this email.</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
