@@ -2,10 +2,13 @@ import { useState } from 'react'
 import { Platform, Pressable, TextInput, View } from 'react-native'
 
 import { useAuth } from '@/src/auth/AuthProvider'
+import { CrisisCard } from '@/src/components/CrisisCard'
 import { AppBar, Card, Column, Screen, Txt, fontSans } from '@/src/components/ui'
 import { savePrayerReminder } from '@/src/data/wellness'
 import { usePrefs } from '@/src/preferences/store'
+import { distressDetected } from '@/src/companion/answer'
 import { PRAYERS } from '@/src/prayer/catalog'
+import { activePrayers, addPrayer, markAnswered, removePrayer } from '@/src/prayer/list'
 import { InAppReminder } from '@/src/prayer/InAppReminder'
 import { syncPrayerReminder } from '@/src/prayer/notify'
 import { IN_APP_REMINDER_COPY, parseRemindTime, reminderChannel } from '@/src/prayer/reminders'
@@ -27,7 +30,12 @@ export default function PrayScreen() {
   const setMorningOn = usePrefs((state) => state.setMorningReminder)
   const setEveningOn = usePrefs((state) => state.setEveningReminder)
   const setMinutes = usePrefs((state) => state.setPrayerMinutes)
+  const prayers = usePrefs((state) => state.prayers)
+  const setPrayers = usePrefs((state) => state.setPrayers)
   const markToday = usePrefs((state) => state.markToday)
+  const [draft, setDraft] = useState('')
+  const [listNote, setListNote] = useState<string | null>(null)
+  const [crisis, setCrisis] = useState(false)
   const morning = PRAYERS.find((prayer) => prayer.id === 'morning-light')
   const night = PRAYERS.find((prayer) => prayer.id === 'evening-rest')
   const [note, setNote] = useState<string | null>(null)
@@ -66,6 +74,23 @@ export default function PrayScreen() {
     })
   }
 
+  function keepPrayer() {
+    if (distressDetected(draft)) {
+      setCrisis(true)
+      setListNote(null)
+      return
+    }
+    const next = addPrayer(prayers, draft, String(Date.now()))
+    setPrayers(next.items)
+    setCrisis(false)
+    if (next.error === 'empty') setListNote('Write a short prayer first.')
+    else if (next.error === 'full') setListNote('Seven active prayers is the free list. Mark one answered to add another.')
+    else {
+      setDraft('')
+      setListNote('Kept on this device.')
+    }
+  }
+
   function listen(title: string, body: string, verse: string) {
     const script = minutes === 2 ? body : minutes === 5 ? `${body} ${verse}` : `${title}. ${body} ${verse} Rest here for a moment.`
     speakText(script, minutes === 2 ? 1 : 0.9)
@@ -97,6 +122,30 @@ export default function PrayScreen() {
         <PrayerCard title="Morning" time={morningTime} onTime={(value) => saveTime('morning', value)} body={morning?.body ?? ''} verse={`${morning?.verse.label}. ${morning?.verse.text}`} onListen={() => listen('Morning', morning?.body ?? '', morning?.verse.text ?? '')} />
         <PrayerCard title="Night" time={eveningTime} onTime={(value) => saveTime('evening', value)} body={night?.body ?? ''} verse={`${night?.verse.label}. ${night?.verse.text}`} onListen={() => listen('Night', night?.body ?? '', night?.verse.text ?? '')} />
         {note ? <Txt>{note}</Txt> : null}
+        <Card>
+          <Txt size={24} weight={700} serif>My prayers</Txt>
+          <Txt color={colors.muted}>Up to seven active. They stay on this device. Sharing one with a church group is part of Fellowship.</Txt>
+          <TextInput accessibilityLabel="A prayer to keep" testID="prayer-draft" value={draft} onChangeText={setDraft} placeholder="A person or a need" placeholderTextColor={colors.muted} style={{ minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, color: colors.text, fontFamily: fontSans() }} />
+          <Pressable accessibilityRole="button" accessibilityLabel="Keep this prayer" testID="prayer-add" onPress={keepPrayer} style={{ minHeight: 48, borderRadius: 999, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' }}>
+            <Txt weight={700} color={colors.onAccent}>Keep this prayer</Txt>
+          </Pressable>
+          {crisis ? <CrisisCard /> : null}
+          {listNote ? <Txt>{listNote}</Txt> : null}
+          {activePrayers(prayers).map((item) => (
+            <View key={item.id} style={{ gap: 8 }}>
+              <Txt>{item.body}</Txt>
+              <View style={{ flexDirection: 'row', gap: 12 }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Mark answered: ${item.body}`} onPress={() => setPrayers(markAnswered(prayers, item.id))} style={{ minHeight: 44, justifyContent: 'center' }}>
+                  <Txt weight={700} color={colors.accent}>Answered</Txt>
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Remove prayer: ${item.body}`} onPress={() => setPrayers(removePrayer(prayers, item.id))} style={{ minHeight: 44, justifyContent: 'center' }}>
+                  <Txt weight={700} color={colors.danger}>Remove</Txt>
+                </Pressable>
+              </View>
+            </View>
+          ))}
+          {prayers.some((item) => item.answered) ? <Txt color={colors.muted}>{prayers.filter((item) => item.answered).length} answered, kept here.</Txt> : null}
+        </Card>
       </Column>
     </Screen>
   )
