@@ -57,7 +57,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "export:web": "expo export -p web && node scripts/stamp-html.mjs",
-    "import:bible": "tsx scripts/import-bible/index.ts"
+    "import:bible": "tsx scripts/import-bible/index.ts",
+    "bundle:bible": "tsx scripts/import-bible/bundle-json.ts"
   },
   "private": true
 }

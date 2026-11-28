@@ -1,7 +1,7 @@
 import { Link } from 'expo-router'
 import { Pressable, View } from 'react-native'
 
-import { BOOKS, VERSIONS, type VersionCode } from '@/src/bible/catalog'
+import { BOOKS, bookByOsis, VERSIONS, type VersionCode } from '@/src/bible/catalog'
 import { AppBar, Column, Screen, Txt } from '@/src/components/ui'
 import { usePrefs } from '@/src/preferences/store'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
@@ -9,12 +9,21 @@ import { useAppTheme } from '@/src/theme/ThemeProvider'
 export default function BibleIndex() {
   const version = usePrefs((state) => state.versionCode)
   const setVersion = usePrefs((state) => state.setVersionCode)
+  const last = usePrefs((state) => state.lastPosition)
+  const lastBook = last ? bookByOsis(last.book) : undefined
   const { colors } = useAppTheme()
   return (
     <Screen>
       <AppBar title="Bible" />
       <Column width={840} style={{ gap: 18 }}>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
+        {last && lastBook ? (
+          <Link href={`/bible/${last.book}/${last.chapter}`} asChild>
+            <Pressable accessibilityRole="link" accessibilityLabel={`Continue reading ${lastBook.name}, chapter ${last.chapter}`} testID="continue-reading" style={{ minHeight: 48, justifyContent: 'center' }}>
+              <Txt weight={700} color={colors.accent}>Continue in {lastBook.name}, chapter {last.chapter}</Txt>
+            </Pressable>
+          </Link>
+        ) : null}
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
           {VERSIONS.map((item) => {
             const selected = item.code === version
             return (

@@ -1,14 +1,74 @@
 export const PLANS = [
-  { id: 'church', name: 'Church', price: 'Up to 150 people', detail: 'The highest plan. A church or ministry space, prayer groups, and sessions. Not included below.', comingSoon: true, best: false, top: true, points: ['Communities and roles', 'Prayer groups and sessions', 'Shared reading and admin'] },
-  { id: 'premium-monthly', name: 'Monthly', price: 'US$5.99/month', detail: 'For one person who wants the fuller library and a longer night.', comingSoon: true, best: false, top: false, points: ['Every sleep story', 'More companion questions', 'The full reading library'] },
-  { id: 'premium-annual', name: 'Annual', price: 'US$39.99/year', detail: 'A year of quiet mornings, for less than paying month by month.', comingSoon: true, best: true, top: false, points: ['Everything in Monthly', 'Two months included', 'One renewal a year'] },
-  { id: 'family', name: 'Family', price: 'US$9.99/month', detail: 'One home, separate profiles, so each person keeps their own streak. Not a church space.', comingSoon: true, best: false, top: false, points: ['Up to six profiles', 'Shared evening reminder', 'Each journal stays private'] },
+  {
+    id: 'church',
+    name: 'Fellowship',
+    price: 'Contact us',
+    detail: 'The highest plan. A church of up to about 150 people. Nothing is charged yet.',
+    comingSoon: true,
+    best: false,
+    top: true,
+    points: ['Prayer groups, wall, and sessions', 'Shared reading and admin counts', 'Premium for members of that church'],
+  },
+  {
+    id: 'premium-monthly',
+    name: 'Still Waters Monthly',
+    price: 'US$5.99/month',
+    detail: 'Slow down. Sleep well. Go deeper.',
+    comingSoon: true,
+    best: false,
+    top: false,
+    points: ['The fuller prayer and sleep library', 'More companion questions', 'Every illustrated story'],
+  },
+  {
+    id: 'premium-annual',
+    name: 'Still Waters Annual',
+    price: 'US$39.99/year',
+    detail: 'The year’s best value. About US$3.33 a month.',
+    comingSoon: true,
+    best: true,
+    top: false,
+    points: ['Everything in Still Waters Monthly', 'One renewal a year', 'Best value beside paying month by month'],
+  },
+  {
+    id: 'family',
+    name: 'Family Table',
+    price: 'US$9.99/month',
+    detail: 'One home. Separate profiles. A story for every night.',
+    comingSoon: true,
+    best: false,
+    top: false,
+    points: ['Up to six profiles', 'Shared evening reminder', 'Each journal stays private'],
+  },
+  {
+    id: 'family-annual',
+    name: 'Family Table Annual',
+    price: 'US$79.99/year',
+    detail: 'The same household, billed once a year.',
+    comingSoon: true,
+    best: false,
+    top: false,
+    points: ['Everything in Family Table', 'Up to six profiles', 'One renewal a year'],
+  },
 ] as const
+
+export const FREE_PLAN = {
+  id: 'free',
+  name: 'Daily Bread',
+  price: 'US$0',
+  detail: 'A little Scripture, every day. Free.',
+} as const
+
+export const CHURCH_PLAN = {
+  id: 'church',
+  name: 'Fellowship',
+  price: 'Contact us',
+  detail: 'Pray together, with the people you actually pray with.',
+} as const
 
 export type PlanId = (typeof PLANS)[number]['id']
 
-export function isWaitlistPlan(id: string): id is Exclude<PlanId, 'free'> {
-  return id === 'premium-monthly' || id === 'premium-annual' || id === 'family' || id === 'church'
+export function isWaitlistPlan(id: string): id is PlanId {
+  return id === 'premium-monthly' || id === 'premium-annual' || id === 'family' || id === 'family-annual' || id === 'church'
 }
 
 export function isWaitlistEmail(value: string): boolean {

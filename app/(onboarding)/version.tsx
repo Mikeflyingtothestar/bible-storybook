@@ -19,7 +19,7 @@ export default function ChooseVersion() {
     <OnboardingStep
       step="4 of 4"
       title="Which translation should we open?"
-      body="You can change this any time. A few World English Bible chapters are already on this device."
+      body="World English Bible is the default. King James is the other full text. You can change this any time, and the choice follows you through the reader."
       label="Start today"
       onFinish={() => {
         setDone(true)

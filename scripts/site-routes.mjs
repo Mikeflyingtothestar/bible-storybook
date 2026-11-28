@@ -9,9 +9,10 @@ function read(relative) {
 }
 
 function books() {
-  return [...read('src/bible/catalog.ts').matchAll(/\['([A-Z0-9]+)', '[^']+', (\d+)\]/g)].map((match) => ({
+  return [...read('src/bible/catalog.ts').matchAll(/\['([A-Z0-9]+)', '([^']+)', (\d+)\]/g)].map((match) => ({
     osis: match[1],
-    chapters: Number(match[2]),
+    slug: match[2].toLowerCase().replace(/ /g, '-'),
+    chapters: Number(match[3]),
   }))
 }
 
@@ -37,11 +38,17 @@ function walk(dir, parts = []) {
 }
 
 function expand(route) {
-  if (route === '/bible/[book]') return books().map((book) => `/bible/${book.osis}`)
+  if (route === '/bible/[book]') return books().flatMap((book) => [`/bible/${book.osis}`, `/bible/${book.slug}`])
   if (route === '/bible/[book]/[chapter]') {
-    return books().flatMap((book) => Array.from({ length: book.chapters }, (_, index) => `/bible/${book.osis}/${index + 1}`))
+    return books().flatMap((book) =>
+      Array.from({ length: book.chapters }, (_, index) => {
+        const chapter = index + 1
+        return [`/bible/${book.osis}/${chapter}`, `/bible/${book.slug}/${chapter}`]
+      }).flat(),
+    )
   }
   if (route === '/seasons/[season]') return ['/seasons/advent-2026', '/seasons/christmas-2026', '/seasons/lent-2027']
+  if (route === '/blog/[slug]') return quotedSlugs('src/blog/catalog.ts').map((slug) => `/blog/${slug}`)
   if (route === '/stories/[slug]') return quotedSlugs('src/stories/catalog.ts').map((slug) => `/stories/${slug}`)
   if (route === '/bedtime/play/[slug]') return quotedSlugs('app/bedtime/index.tsx').map((slug) => `/bedtime/play/${slug}`)
   if (route.includes('[')) throw new Error(`No static pages for ${route}`)

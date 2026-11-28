@@ -3,12 +3,11 @@ import { expect, test } from '@playwright/test'
 test('church plan is the highest, and the preview does not bill', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/bible-storybook/churches')
-  await expect(page.getByText('For churches')).toBeVisible()
-  await expect(page.getByText(/highest plan/i)).toBeVisible()
+  await expect(page.getByTestId('churches').getByText('Fellowship is the highest plan.')).toBeVisible()
 
   await page.goto('/bible-storybook/pricing')
   await expect(page.getByText('Highest plan', { exact: true })).toBeVisible()
-  await expect(page.getByText('Church', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Fellowship', { exact: true }).first()).toBeVisible()
 
   await page.goto('/bible-storybook/community')
   await expect(page.getByText('A shared practice')).toBeVisible()

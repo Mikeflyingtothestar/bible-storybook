@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import { bundledChapter as readBundledChapter, bundledVersions, searchBundled } from './bundle'
 import { bookByOsis, type VersionCode } from './catalog'
 import { bundledChapter, searchSample, type SampleVerse } from './sample'
 
@@ -50,6 +51,24 @@ export async function loadChapter(version: VersionCode, book: string, chapter: n
   if (hit) return hit
   const info = bookByOsis(book)
   const bookName = info?.name ?? book
+  if (bundledVersions(version)) {
+    try {
+      const local = await readBundledChapter(version, book, chapter)
+      if (local && local.verses.length > 0) {
+        return remember(key, {
+          version,
+          book,
+          bookName: local.bookName,
+          chapter,
+          chapterId: null,
+          verses: local.verses.map((verse) => ({ ...verse, id: null, osisRef: `${book}.${chapter}.${verse.number}` })),
+          source: 'library',
+        })
+      }
+    } catch {
+      // The static file is missing in this environment. The seeded library can still answer.
+    }
+  }
   let remote: { chapterId: number | null; verses: LoadedVerse[] } | null = null
   try {
     remote = await loadRemote(version, book, chapter)
@@ -139,6 +158,14 @@ export async function lookupVerseId(version: string, osisRef: string): Promise<n
 export async function searchBible(version: VersionCode, query: string): Promise<SearchHit[]> {
   const trimmed = query.trim().slice(0, 80)
   if (trimmed.length < 2) return []
+  if (bundledVersions(version)) {
+    try {
+      const bundled = await searchBundled(version, trimmed)
+      if (bundled.length) return bundled.map((hit) => ({ ...hit, source: 'library' as const }))
+    } catch {
+      // Fall through to the sample and the database.
+    }
+  }
   const local = version === 'WEB' ? searchSample(trimmed).map((hit) => ({ ...hit, source: 'sample' as const })) : []
   const { data, error } = await supabase
     .from('verses')

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mikeflyingtothestar.github.io/bible-storybook/sitemap.xml
