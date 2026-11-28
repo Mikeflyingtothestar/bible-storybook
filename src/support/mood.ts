@@ -18,6 +18,22 @@ export function encouragementFor(mood: Mood): { text: string; verse: CitedVerse 
   return { text: line.text, verse: requireVerse(line.ref) }
 }
 
+export type MoodRoute = { href: string; label: string }
+
+/** One existing place for the feeling. The verse on the card and the link agree. */
+const ROUTES: Record<Mood, MoodRoute> = {
+  calm: { href: '/bible/PSA/23', label: 'Read Psalm 23' },
+  grateful: { href: '/journal', label: 'Write one thankful line' },
+  anxious: { href: '/bible/MAT/6', label: 'Read Matthew 6' },
+  sad: { href: '/bible/PSA/23', label: 'Stay with Psalm 23' },
+  tired: { href: '/bible/PSA/121', label: 'Read Psalm 121' },
+  hopeful: { href: '/bible/JHN/1', label: 'Read John 1' },
+}
+
+export function routeForMood(mood: Mood): MoodRoute {
+  return ROUTES[mood]
+}
+
 export function supportForNote(note: string, mood: Mood): { text: string; verse: CitedVerse; crisis: typeof CRISIS_RESOURCES | null } {
   const base = encouragementFor(mood)
   return { ...base, crisis: distressDetected(note) ? CRISIS_RESOURCES : null }
