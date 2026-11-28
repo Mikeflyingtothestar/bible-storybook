@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'r
 import { useColorScheme } from 'react-native'
 
 import { usePrefs } from '../preferences/store'
-import { themes, type ThemeColors, type ThemeName, type ThemePreference } from './tokens'
+import { themeFromQuery, themes, type ThemeColors, type ThemeName, type ThemePreference } from './tokens'
 
 type ThemeContextValue = {
   preference: ThemePreference
@@ -21,11 +21,8 @@ export function ThemeProvider({ children, fontsReady }: { children: ReactNode; f
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const requested = new URLSearchParams(window.location.search).get('theme')
-    const theme = requested === 'vintage' ? 'sepia' : requested
-    if (theme === 'light' || theme === 'dark' || theme === 'sepia' || theme === 'system') {
-      setPreference(theme)
-    }
+    const theme = themeFromQuery(new URLSearchParams(window.location.search).get('theme'))
+    if (theme) setPreference(theme)
   }, [setPreference])
 
   const name: ThemeName = preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference

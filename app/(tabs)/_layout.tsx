@@ -115,7 +115,7 @@ function PhoneTabs({
 }) {
   const { colors } = useAppTheme()
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'stretch', backgroundColor: colors.bg, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 6, paddingBottom: Math.max(bottom, 8) }}>
+    <View style={{ flexDirection: 'row', alignItems: 'stretch', backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 6, paddingBottom: Math.max(bottom, 8) }}>
       {PHONE_TABS.map((item) => {
         const route = state.routes.find((entry) => entry.name === item.name)
         const index = state.routes.findIndex((entry) => entry.name === item.name)
