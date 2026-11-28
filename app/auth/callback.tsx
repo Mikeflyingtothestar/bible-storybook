@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 
 import { friendlyAuthError } from '@/src/auth/errors'
 import { Column, Screen, Txt } from '@/src/components/ui'
+import { shouldRequestWelcome } from '@/src/email/request'
 import { supabase } from '@/src/lib/supabase'
 import { usePrefs } from '@/src/preferences/store'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
@@ -29,7 +30,12 @@ export default function AuthCallback() {
         router.replace('/auth/update-password')
         return
       }
-      if (hasSession) router.replace(onboardingDone ? '/home' : '/intentions')
+      if (hasSession) {
+        if (shouldRequestWelcome({ recovery, hasSession })) {
+          void supabase.functions.invoke('welcome-email', { body: {} }).catch(() => undefined)
+        }
+        router.replace(onboardingDone ? '/home' : '/intentions')
+      }
       else setMessage('We could not find a session. Request a new link and try again.')
     }
 

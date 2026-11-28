@@ -52,7 +52,7 @@ Apply order, in the Supabase SQL editor:
    - Site URL: `https://mikeflyingtothestar.github.io/bible-storybook`
    - Redirect URLs: `https://mikeflyingtothestar.github.io/bible-storybook/auth/callback`, `http://localhost:8081/auth/callback`, and `biblestorybook://auth/callback`
 3. **Google and Apple providers.** The buttons are wired. Until the providers are enabled in the Supabase dashboard, the app shows a friendly message and email sign-in still works.
-4. **SMTP.** The built-in mailer is about two emails an hour. Add custom SMTP (Resend’s free tier is enough) before sharing magic links widely.
+4. **SMTP and welcome mail.** The built-in mailer is about two emails an hour. Add custom SMTP (Resend’s free tier is enough) before sharing magic links widely. Branded templates, the one-time welcome function, and the secret setup are in `docs/EMAIL.md`. `RESEND_API_KEY` stays a Supabase secret.
 5. **Apply the Bible seeds** using the order above. Do not re-run `supabase/migrations/0001`–`0003`.
 6. **Edge Functions** in `supabase/functions/` are written and not deployed. Deploy `delete-account` before the Settings button can actually remove an account. `media-url`, `create-child-profile`, `billing-webhook`, and `tts-premium` are stubs for later phases.
 
