@@ -1,0 +1,14 @@
+{
+  "web": {
+    "page": "https://ebible.org/find/details.php?id=eng-web",
+    "url": "https://ebible.org/Scriptures/eng-web_usfm.zip",
+    "books": 66,
+    "verses": 31098
+  },
+  "kjv": {
+    "page": "https://ebible.org/find/details.php?id=eng-kjv",
+    "url": "https://ebible.org/Scriptures/eng-kjv_usfm.zip",
+    "books": 66,
+    "verses": 31102
+  }
+}

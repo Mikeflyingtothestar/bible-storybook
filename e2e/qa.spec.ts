@@ -128,7 +128,7 @@ test.describe('qa', () => {
     await page.goto('bedtime')
     await expect(page.getByRole('button', { name: 'Psalm 23' })).toBeVisible()
     await page.goto('paywall')
-    await expect(page.getByText('Cancel anytime, no weekly billing')).toBeVisible()
+    await expect(page.getByText('Nothing is charged')).toBeVisible()
     await page.route('**/rest/v1/plan_waitlist**', (route) => route.fulfill({ status: 201, contentType: 'application/json', body: '[]' }))
     await page.getByRole('textbox', { name: 'Email' }).fill('reader@example.com')
     await page.getByTestId('upgrade').click()

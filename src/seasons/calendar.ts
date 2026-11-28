@@ -25,8 +25,8 @@ const ADVENT: { week: string; reference: string; text: string; prayer: string }[
   { week: 'Hope', reference: 'Isaiah 7:14', text: 'Behold, the virgin will conceive, and bear a son, and shall call his name Immanuel.', prayer: 'Let God-with-us be enough for today.' },
   { week: 'Hope', reference: 'Micah 5:2', text: 'But you, Bethlehem Ephrathah, being small among the clans of Judah, out of you one will come out to me who is to be ruler in Israel; whose goings out are from of old, from ancient times.', prayer: 'Look kindly on small places and small churches.' },
   { week: 'Hope', reference: 'Isaiah 11:1', text: 'A shoot will come out of the stock of Jesse, and a branch out of his roots will bear fruit.', prayer: 'Bring new life where we only see a stump.' },
-  { week: 'Hope', reference: 'Romans 15:13', text: 'Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope, in the power of the Holy Spirit.', prayer: 'Fill this house with hope.' },
-  { week: 'Peace', reference: 'Isaiah 9:6', text: 'For to us a child is born. To us a son is given; and the government will be on his shoulders. His name will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.', prayer: 'Let your peace rest on our worries.' },
+  { week: 'Hope', reference: 'Romans 15:13', text: 'Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit.', prayer: 'Fill this house with hope.' },
+  { week: 'Peace', reference: 'Isaiah 9:6', text: 'For a child is born to us. A son is given to us; and the government will be on his shoulders. His name will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.', prayer: 'Let your peace rest on our worries.' },
   { week: 'Peace', reference: 'Luke 2:14', text: 'Glory to God in the highest, on earth peace, good will toward men.', prayer: 'Make peace in the rooms where we live.' },
   { week: 'Peace', reference: 'John 14:27', text: "Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don't let your heart be troubled, neither let it be fearful.", prayer: 'Quiet the fear that kept us awake.' },
   { week: 'Peace', reference: 'Psalm 46:10', text: 'Be still, and know that I am God.', prayer: 'Give us one still minute.' },
@@ -34,28 +34,28 @@ const ADVENT: { week: string; reference: string; text: string; prayer: string }[
   { week: 'Peace', reference: 'Philippians 4:7', text: 'And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.', prayer: 'Guard our hearts tonight.' },
   { week: 'Peace', reference: 'Numbers 6:24–26', text: 'Yahweh bless you, and keep you. Yahweh make his face to shine on you, and be gracious to you. Yahweh lift up his face toward you, and give you peace.', prayer: 'Bless the people we will see today.' },
   { week: 'Joy', reference: 'Luke 2:10', text: "Don't be afraid, for behold, I bring you good news of great joy which will be to all the people.", prayer: 'Let the good news reach someone who is afraid.' },
-  { week: 'Joy', reference: 'Philippians 4:4', text: 'Rejoice in the Lord always! Again I will say, Rejoice!', prayer: 'Give us joy that does not depend on a perfect day.' },
+  { week: 'Joy', reference: 'Philippians 4:4', text: 'Rejoice in the Lord always! Again I will say, “Rejoice!”', prayer: 'Give us joy that does not depend on a perfect day.' },
   { week: 'Joy', reference: 'Psalm 16:11', text: 'You will show me the path of life. In your presence is fullness of joy.', prayer: 'Keep us near you.' },
   { week: 'Joy', reference: 'Luke 1:46–47', text: 'My soul magnifies the Lord. My spirit has rejoiced in God my Savior.', prayer: 'Give us Mary’s courage to say yes.' },
   { week: 'Joy', reference: 'Isaiah 12:3', text: 'Therefore with joy you will draw water out of the wells of salvation.', prayer: 'Refresh anyone who is running dry.' },
   { week: 'Joy', reference: 'Psalm 100:1–2', text: 'Shout for joy to Yahweh, all you lands! Serve Yahweh with gladness.', prayer: 'Let our work today be glad service.' },
   { week: 'Joy', reference: 'John 15:11', text: 'I have spoken these things to you, that my joy may remain in you, and that your joy may be made full.', prayer: 'Leave your joy with us.' },
-  { week: 'Love', reference: 'John 3:16', text: 'For God so loved the world, that he gave his one and only Son, that whoever believes in him should not perish, but have eternal life.', prayer: 'Help us love the world the way you do.' },
+  { week: 'Love', reference: 'John 3:16', text: 'For God so loved the world, that he gave his only born Son, that whoever believes in him should not perish, but have eternal life.', prayer: 'Help us love the world the way you do.' },
   { week: 'Love', reference: '1 John 4:19', text: 'We love him, because he first loved us.', prayer: 'Love us first, and teach us to pass it on.' },
-  { week: 'Love', reference: 'Matthew 1:21', text: 'She shall give birth to a son. You shall call his name Jesus, for it is he who shall save his people from their sins.', prayer: 'Thank you for a Savior, not a performance.' },
-  { week: 'Love', reference: 'Luke 1:30–31', text: 'The angel said to her, "Don\'t be afraid, Mary, for you have found favor with God. Behold, you will conceive in your womb and give birth to a son, and shall name him Jesus."', prayer: 'Take away fear from anyone waiting on news.' },
-  { week: 'Love', reference: 'Luke 2:7', text: 'She gave birth to her firstborn son. She wrapped him in bands of cloth, and laid him in a feeding trough, because there was no room for them in the inn.', prayer: 'Make room in us tonight.' },
+  { week: 'Love', reference: 'Matthew 1:21', text: 'She shall give birth to a son. You shall name him Jesus, for it is he who shall save his people from their sins.', prayer: 'Thank you for a Savior, not a performance.' },
+  { week: 'Love', reference: 'Luke 1:30–31', text: 'The angel said to her, “Don’t be afraid, Mary, for you have found favor with God. Behold, you will conceive in your womb and give birth to a son, and shall name him ‘Jesus.’', prayer: 'Take away fear from anyone waiting on news.' },
+  { week: 'Love', reference: 'Luke 2:7', text: 'She gave birth to her firstborn son. She wrapped him in bands of cloth and laid him in a feeding trough, because there was no room for them in the inn.', prayer: 'Make room in us tonight.' },
 ]
 
 const CHRISTMAS_READING = {
   week: 'Christmas',
   reference: 'John 1:14',
-  text: 'The Word became flesh, and lived among us. We saw his glory, such glory as of the one and only Son of the Father, full of grace and truth.',
+  text: 'The Word became flesh and lived among us. We saw his glory, such glory as of the only born Son of the Father, full of grace and truth.',
   prayer: 'Stay with us. This is Christmas.',
 }
 
 const LENT_CYCLE: { week: string; reference: string; text: string; prayer: string }[] = [
-  { week: 'Return', reference: 'Joel 2:13', text: 'Tear your heart, and not your garments, and turn to Yahweh, your God; for he is gracious and merciful, slow to anger, and abundant in loving kindness.', prayer: 'Bring us back gently.' },
+  { week: 'Return', reference: 'Joel 2:13', text: 'Tear your heart and not your garments, and turn to Yahweh, your God; for he is gracious and merciful, slow to anger, and abundant in loving kindness, and relents from sending calamity.', prayer: 'Bring us back gently.' },
   { week: 'Scripture', reference: 'Psalm 119:105', text: 'Your word is a lamp to my feet, and a light for my path.', prayer: 'Light the next step only.' },
   { week: 'Prayer', reference: 'Matthew 6:6', text: 'But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret.', prayer: 'Meet us in the quiet.' },
   { week: 'Mercy', reference: 'Micah 6:8', text: 'He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?', prayer: 'Make us merciful today.' },
@@ -66,7 +66,7 @@ const LENT_CYCLE: { week: string; reference: string; text: string; prayer: strin
 
 const EASTER_READING = {
   week: 'Easter',
-  reference: 'Luke 24:6', text: 'He is not here, but is risen.',
+  reference: 'Luke 24:6', text: 'He isn’t here, but is risen.',
   prayer: 'We needed this. Thank you.',
 }
 

@@ -66,7 +66,7 @@ export const PROGRAMMES: Programme[] = [
       lesson('waters', 'Still waters', 'PSA.23.2', 'Rest is a place you are led, not a test you pass.', [
         { question: 'Where is the speaker led?', choices: ['Beside still waters', 'Into a city', 'Up a wall'], answer: 0 },
         { question: 'Where do they lie down?', choices: ['In green pastures', 'On a roof', 'In the market'], answer: 0 },
-        { question: 'Who does the leading?', choices: ['The shepherd, the LORD', 'The singer alone', 'The hills'], answer: 0 },
+        { question: 'Who does the leading?', choices: ['The shepherd, Yahweh', 'The singer alone', 'The hills'], answer: 0 },
       ]),
       lesson('valley', 'The valley', 'PSA.23.4', 'The dark place is named, and so is company.', [
         { question: 'What will the speaker not fear?', choices: ['Evil', 'Sleep', 'Rain'], answer: 0 },
@@ -79,7 +79,7 @@ export const PROGRAMMES: Programme[] = [
         { question: 'Is the watch handed to you alone?', choices: ['No', 'Yes', 'Only on feast days'], answer: 0 },
       ]),
       lesson('shade', 'Shade', 'PSA.121.5', 'The keeper is also shade, close at hand.', [
-        { question: 'Who is your keeper?', choices: ['The LORD', 'The sun', 'The moon'], answer: 0 },
+        { question: 'Who is your keeper?', choices: ['Yahweh', 'The sun', 'The moon'], answer: 0 },
         { question: 'Where is the shade?', choices: ['On your right hand', 'Over the city wall', 'Behind the hills'], answer: 0 },
         { question: 'What role does the verse give the LORD?', choices: ['Keeper and shade', 'A distant star', 'A hired watchman'], answer: 0 },
       ]),
@@ -122,11 +122,11 @@ export const PROGRAMMES: Programme[] = [
     summary: 'Seven short stops in Psalm 23 and Psalm 121.',
     premium: true,
     lessons: [
-      lesson('shepherd', 'Shepherd', 'PSA.23.1', 'The speaker says they lack nothing.', { question: 'Who is the shepherd?', choices: ['A king in town', 'The LORD', 'A hired hand'], answer: 1 }),
+      lesson('shepherd', 'Shepherd', 'PSA.23.1', 'The speaker says they lack nothing.', { question: 'Who is the shepherd?', choices: ['A king in town', 'Yahweh', 'A hired hand'], answer: 1 }),
       lesson('waters', 'Still waters', 'PSA.23.2', 'Rest is a place, not a prize.', { question: 'Where is the speaker led?', choices: ['Beside still waters', 'Into a city', 'Up a wall'], answer: 0 }),
       lesson('valley', 'The valley', 'PSA.23.4', 'The valley is named, and so is company.', { question: 'What will the speaker not fear?', choices: ['Evil', 'Sleep', 'Rain'], answer: 0 }),
       lesson('table', 'A table', 'PSA.23.5', 'There is a meal even with trouble nearby.', { question: 'What runs over?', choices: ['The cup', 'The river', 'The oil jar'], answer: 0 }),
-      lesson('help', 'Where help comes from', 'PSA.121.2', 'Help is not located in the hills themselves.', { question: 'Where does help come from?', choices: ['The hills', 'The LORD', 'The army'], answer: 1 }),
+      lesson('help', 'Where help comes from', 'PSA.121.2', 'Help is not located in the hills themselves.', { question: 'Where does help come from?', choices: ['The hills', 'Yahweh', 'The army'], answer: 1 }),
       lesson('keeper', 'The keeper', 'PSA.121.3', 'The picture is of someone who does not slumber.', { question: 'What will not be allowed to move?', choices: ['Your foot', 'The sun', 'The city'], answer: 0 }),
       lesson('coming', 'Going out', 'PSA.121.8', 'The blessing covers leaving and returning.', { question: 'What does the LORD keep?', choices: ['Your going out and coming in', 'Only the morning', 'Only the harvest'], answer: 0 }),
     ],

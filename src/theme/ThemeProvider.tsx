@@ -22,8 +22,9 @@ export function ThemeProvider({ children, fontsReady }: { children: ReactNode; f
   useEffect(() => {
     if (typeof window === 'undefined') return
     const requested = new URLSearchParams(window.location.search).get('theme')
-    if (requested === 'light' || requested === 'dark' || requested === 'sepia' || requested === 'system') {
-      setPreference(requested)
+    const theme = requested === 'vintage' ? 'sepia' : requested
+    if (theme === 'light' || theme === 'dark' || theme === 'sepia' || theme === 'system') {
+      setPreference(theme)
     }
   }, [setPreference])
 

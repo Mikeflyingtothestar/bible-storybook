@@ -26,6 +26,6 @@ test('capture light and dark screens', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Psalm 23' })).toBeVisible()
   await page.screenshot({ path: `${out}/bedtime-picker.png` })
   await page.goto('/bible-storybook/bedtime/play/psalm-23')
-  await expect(page.getByText(/The LORD is my shepherd/)).toBeVisible()
+  await expect(page.getByText(/Yahweh is my shepherd/)).toBeVisible()
   await page.screenshot({ path: `${out}/bedtime-player.png` })
 })
