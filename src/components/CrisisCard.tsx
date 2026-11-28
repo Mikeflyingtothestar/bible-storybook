@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { Linking, Platform, Pressable, View } from 'react-native'
 
 import { CRISIS_RESOURCES, CRISIS_VERSE } from '@/src/companion/answer'
+import { HOTLINES, hotlineLine } from '@/src/support/hotlines'
 import type { CitedVerse } from '@/src/wellness/bundled'
 
 import { Txt } from './ui'
@@ -14,6 +15,9 @@ export function CrisisCard({ verse = CRISIS_VERSE }: { verse?: CitedVerse }) {
       <Txt size={13} weight={700} color="#F3E0B8">This is not a therapist.</Txt>
       <CrisisLink href={CRISIS_RESOURCES.findAHelpline} label="Find a helpline" />
       <CrisisLink href={CRISIS_RESOURCES.befriendersWorldwide} label="Befrienders Worldwide" />
+      {HOTLINES.map((item) => (
+        <Txt key={item.id} color="#FFF7F0">{hotlineLine(item)}</Txt>
+      ))}
       <View style={{ borderRadius: 16, padding: 12, gap: 6, backgroundColor: '#FFF7F0' }}>
         <Txt weight={700} color="#1C1412">{verse.label}</Txt>
         <Txt serif color="#1C1412">{verse.text}</Txt>

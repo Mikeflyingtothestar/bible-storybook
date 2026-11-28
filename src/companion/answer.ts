@@ -5,6 +5,11 @@ import { isTopic, type TopicId } from '../wellness/topics'
 
 export const COMPANION_DISCLAIMER = 'This is not a therapist, a pastor, or medical advice. It only repeats verses from the bundled public-domain Bible.'
 
+/** The bundled quotes are World English Bible. The chip names that source. */
+export function sourceChip(verse: { label: string }, version = 'WEB'): string {
+  return `${version} · ${verse.label}`
+}
+
 export const CRISIS_RESOURCES = {
   befriendersMalaysia: 'https://www.befrienders.org.my/',
   befriendersWorldwide: 'https://www.befrienders.org/',
