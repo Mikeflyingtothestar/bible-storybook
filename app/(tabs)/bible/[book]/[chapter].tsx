@@ -3,7 +3,7 @@ import { Link, useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Platform, Pressable, ScrollView, View } from 'react-native'
 
-import { bookByOsis, neighborChapter } from '@/src/bible/catalog'
+import { bookFromParam, neighborChapter } from '@/src/bible/catalog'
 import { cachedChapter, chapterQueryKey, loadChapter, type LoadedVerse } from '@/src/bible/load'
 import { SAMPLE_LABEL } from '@/src/bible/sample'
 import { ListenBar } from '@/src/components/ListenBar'
@@ -19,15 +19,18 @@ export default function ChapterReader() {
   const chapter = Number(params.chapter ?? 1)
   const router = useRouter()
   const version = usePrefs((state) => state.versionCode)
+  const setVersion = usePrefs((state) => state.setVersionCode)
   const textScale = usePrefs((state) => state.textScale)
+  const setTextScale = usePrefs((state) => state.setTextScale)
   const setLastPosition = usePrefs((state) => state.setLastPosition)
   const { colors } = useAppTheme()
-  const info = bookByOsis(book)
+  const info = bookFromParam(book)
+  const osis = info?.osis ?? book
   const client = useQueryClient()
-  const cached = cachedChapter(version, book, chapter)
+  const cached = cachedChapter(version, osis, chapter)
   const query = useQuery({
-    queryKey: chapterQueryKey(version, book, chapter),
-    queryFn: () => loadChapter(version, book, chapter),
+    queryKey: chapterQueryKey(version, osis, chapter),
+    queryFn: () => loadChapter(version, osis, chapter),
     staleTime: 10 * 60_000,
     ...(cached ? { initialData: cached } : {}),
   })
@@ -45,15 +48,23 @@ export default function ChapterReader() {
   }
 
   useEffect(() => {
-    setLastPosition({ version, book, chapter })
-    const next = neighborChapter(book, chapter, 1)
+    if (!info) return
+    setLastPosition({ version, book: info.osis, chapter })
+    const next = neighborChapter(info.osis, chapter, 1)
     if (!next) return
     void client.prefetchQuery({
       queryKey: chapterQueryKey(version, next.osis, next.chapter),
       queryFn: () => loadChapter(version, next.osis, next.chapter),
       staleTime: 10 * 60_000,
     })
-  }, [version, book, chapter, setLastPosition, client])
+  }, [version, book, chapter, info, setLastPosition, client])
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined' || !loaded) return
+    const hash = window.location.hash.replace(/^#/, '')
+    if (!/^\d+$/.test(hash)) return
+    document.getElementById(`v${hash}`)?.scrollIntoView({ block: 'center' })
+  }, [loaded])
 
   useReadingSession({ chapterId: loaded?.chapterId ?? null, mode: 'text', completed: finished, enabled: Boolean(loaded) })
 
@@ -71,7 +82,8 @@ export default function ChapterReader() {
   }, [book, chapter, version])
 
   function go(direction: 1 | -1) {
-    const next = neighborChapter(book, chapter, direction)
+    if (!info) return
+    const next = neighborChapter(info.osis, chapter, direction)
     if (!next) return
     if (direction === 1) setFinished(true)
     router.push(`/bible/${next.osis}/${next.chapter}`)
@@ -85,6 +97,26 @@ export default function ChapterReader() {
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={{ width: '100%', maxWidth: 680, alignSelf: 'center', paddingHorizontal: 20, gap: 14 }}>
           <ThemeSwitcher />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {(['WEB', 'KJV'] as const).map((code) => (
+              <Pressable
+                key={code}
+                accessibilityRole="button"
+                accessibilityLabel={code === 'WEB' ? 'World English Bible' : 'King James Version'}
+                testID={`version-${code}`}
+                onPress={() => setVersion(code)}
+                style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', backgroundColor: version === code ? colors.accent : colors.surface }}
+              >
+                <Txt weight={800} color={version === code ? colors.onAccent : colors.text}>{code}</Txt>
+              </Pressable>
+            ))}
+            <Pressable accessibilityRole="button" accessibilityLabel="Smaller text" testID="text-smaller" onPress={() => setTextScale(Math.max(0.8, Number((textScale - 0.1).toFixed(2))))} style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}>
+              <Txt weight={700} color={colors.accent}>Smaller</Txt>
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Larger text" testID="text-larger" onPress={() => setTextScale(Math.min(1.8, Number((textScale + 0.1).toFixed(2))))} style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}>
+              <Txt weight={700} color={colors.accent}>Larger</Txt>
+            </Pressable>
+          </View>
           {query.isPending && !loaded ? <ChapterSkeleton /> : null}
           {query.isError && !loaded ? (
             <View testID="chapter-error" style={{ gap: 8 }}>
@@ -126,6 +158,7 @@ export default function ChapterReader() {
             return (
               <Pressable
                 key={verse.number}
+                nativeID={`v${verse.number}`}
                 testID={`verse-${verse.number}`}
                 accessibilityRole="button"
                 accessibilityLabel={`Verse ${verse.number}. ${verse.text}. Open actions`}

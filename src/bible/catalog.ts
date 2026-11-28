@@ -105,6 +105,30 @@ export function bookByOsis(osis: string): BookInfo | undefined {
   return BOOK_BY_OSIS[osis.toUpperCase()]
 }
 
+export function bookSlug(name: string): string {
+  return name.toLowerCase().replace(/ /g, '-')
+}
+
+const BOOK_ALIASES: Record<string, string> = {
+  psalm: 'PSA',
+  ps: 'PSA',
+  'song-of-songs': 'SNG',
+  canticle: 'SNG',
+  revelation: 'REV',
+}
+
+/** Accepts an OSIS code (`JHN`) or a spoken name (`john`, `1-john`, `psalm`). */
+export function bookFromParam(param: string): BookInfo | undefined {
+  const raw = param.trim()
+  if (!raw) return undefined
+  const direct = BOOK_BY_OSIS[raw.toUpperCase()]
+  if (direct) return direct
+  const slug = raw.toLowerCase().replace(/ /g, '-')
+  const alias = BOOK_ALIASES[slug]
+  if (alias) return BOOK_BY_OSIS[alias]
+  return BOOKS.find((book) => bookSlug(book.name) === slug)
+}
+
 export function neighborChapter(osis: string, chapter: number, direction: 1 | -1): { osis: string; chapter: number } | null {
   const book = bookByOsis(osis)
   if (!book) return null

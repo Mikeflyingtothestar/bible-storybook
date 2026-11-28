@@ -37,7 +37,14 @@ export default function PrivacyPage() {
         <Txt>
           You can download a copy of your reading data from Settings, and you can ask to delete the account. Deletion runs through the delete-account function once it is deployed; until then the button explains that the request could not be completed.
         </Txt>
-        <Txt color={colors.muted}>Bible text from the World English Bible, Berean Standard Bible, and King James Version is public domain.</Txt>
+        <Txt color={colors.muted}>
+          The World English Bible and the King James Version in this app are public domain, from eBible.org. Details are on the credits page.
+        </Txt>
+        <Link href="/credits" asChild>
+          <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Txt weight={700} color={colors.accent}>Credits</Txt>
+          </Pressable>
+        </Link>
       </Column>
     </Screen>
   )

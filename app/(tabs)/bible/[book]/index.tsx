@@ -1,13 +1,13 @@
 import { Link, useLocalSearchParams } from 'expo-router'
 import { Pressable, View } from 'react-native'
 
-import { bookByOsis } from '@/src/bible/catalog'
+import { bookFromParam } from '@/src/bible/catalog'
 import { AppBar, Column, Screen, Txt } from '@/src/components/ui'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
 
 export default function ChapterGrid() {
   const { book: raw } = useLocalSearchParams<{ book: string }>()
-  const book = bookByOsis(String(raw ?? ''))
+  const book = bookFromParam(String(raw ?? ''))
   const { colors } = useAppTheme()
   if (!book) {
     return (

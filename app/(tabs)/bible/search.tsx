@@ -54,7 +54,7 @@ export default function SearchScreen() {
             <Pressable
               key={`${hit.source}-${hit.osisRef}`}
               accessibilityRole="button"
-              onPress={() => router.push(`/bible/${hit.book}/${hit.chapter}`)}
+              onPress={() => router.push(`/bible/${hit.book}/${hit.chapter}#${hit.number}`)}
               style={{ minHeight: 44, padding: 12, borderRadius: 14, backgroundColor: colors.surface }}
             >
               <Txt weight={800} color={colors.accent}>

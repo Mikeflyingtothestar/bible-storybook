@@ -71,7 +71,7 @@ const FAQ = [
   { q: 'Is the companion a pastor or a therapist?', a: 'No. It quotes the bundled text and can be wrong. It is not a pastor, a therapist, or medical care. If you sound in distress, it points you to crisis lines.' },
   { q: 'Does it work offline?', a: 'A few chapters travel with the app: Genesis 1, Psalms 23 and 121, Matthew 6, John 1 and John 3, plus the sleep stories that use them. The rest of the library needs a connection. There is no offline download yet.' },
   { q: 'How do I cancel?', a: 'Nothing is billed, so there is nothing to cancel. Joining the waitlist does not start a subscription. When a paid plan exists it will be monthly or annual, cancel anytime, with no weekly charge and no trial that becomes a bill.' },
-  { q: 'Which text is the reading?', a: 'The bundled reading is the World English Bible, which is public domain. BSB and KJV appear when that library is seeded.' },
+  { q: 'Which text is the reading?', a: 'The default is the World English Bible, public domain, from eBible.org. The King James Version is the other bundled text, also public domain. Credits are on the credits page.' },
   { q: 'What if I miss a day?', a: 'The streak rests. A quiet day does not undo you, and the screen does not scold you for it.' },
 ]
 
@@ -121,7 +121,7 @@ export default function LandingPage() {
             <View style={{ position: 'absolute', right: 18, bottom: 18, width: 168, borderRadius: 28, padding: 10, backgroundColor: '#111', ...(Platform.OS === 'web' ? ({ boxShadow: '0 18px 40px rgba(28,25,23,0.25)' } as ViewStyle) : null) }}>
               <View style={{ borderRadius: 20, overflow: 'hidden', backgroundColor: '#F7F4EE', padding: 12, gap: 6 }}>
                 <Txt size={11} weight={700} color="#0E6B56">TODAY</Txt>
-                <Txt size={13} weight={700} serif color="#1C1917">The LORD is my shepherd.</Txt>
+                <Txt size={13} weight={700} serif color="#1C1917">Yahweh is my shepherd.</Txt>
                 <Txt size={11} color="#5C564E">Psalm 23:1</Txt>
               </View>
             </View>
@@ -212,6 +212,7 @@ export default function LandingPage() {
             <Link href="/privacy" asChild><Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight={600} color={colors.accent}>Privacy</Txt></Pressable></Link>
             <Link href="/terms" asChild><Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight={600} color={colors.accent}>Terms</Txt></Pressable></Link>
             <Link href="/contact" asChild><Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight={600} color={colors.accent}>Contact</Txt></Pressable></Link>
+            <Link href="/credits" asChild><Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}><Txt weight={600} color={colors.accent}>Credits</Txt></Pressable></Link>
           </View>
         </View>
       </Band>
