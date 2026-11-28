@@ -42,6 +42,8 @@ type Preferences = {
   morningTime: string
   eveningTime: string
   prayerMinutes: 2 | 5 | 10
+  quietStreak: boolean
+  pauseUntil: string
   mood: 'calm' | 'grateful' | 'anxious' | 'sad' | 'tired' | 'hopeful' | null
   companionDay: string
   companionCount: number
@@ -63,6 +65,8 @@ type Preferences = {
   setMorningTime: (morningTime: string) => void
   setEveningTime: (eveningTime: string) => void
   setPrayerMinutes: (prayerMinutes: 2 | 5 | 10) => void
+  setQuietStreak: (quietStreak: boolean) => void
+  setPauseUntil: (pauseUntil: string) => void
   setMood: (mood: Preferences['mood']) => void
   noteCompanionAsk: (day: string) => void
 }
@@ -115,6 +119,8 @@ export const usePrefs = create<Preferences>()(
       morningTime: '07:30',
       eveningTime: '21:00',
       prayerMinutes: 5,
+      quietStreak: false,
+      pauseUntil: '',
       mood: null,
       companionDay: '',
       companionCount: 0,
@@ -145,6 +151,8 @@ export const usePrefs = create<Preferences>()(
       setMorningTime: (morningTime) => set({ morningTime }),
       setEveningTime: (eveningTime) => set({ eveningTime }),
       setPrayerMinutes: (prayerMinutes) => set({ prayerMinutes }),
+      setQuietStreak: (quietStreak) => set({ quietStreak }),
+      setPauseUntil: (pauseUntil) => set({ pauseUntil }),
       setMood: (mood) => set({ mood }),
       noteCompanionAsk: (day) =>
         set((state) => ({
@@ -174,6 +182,8 @@ export const usePrefs = create<Preferences>()(
         morningTime: state.morningTime,
         eveningTime: state.eveningTime,
         prayerMinutes: state.prayerMinutes,
+        quietStreak: state.quietStreak,
+        pauseUntil: state.pauseUntil,
         mood: state.mood,
         companionDay: state.companionDay,
         companionCount: state.companionCount,

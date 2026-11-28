@@ -12,7 +12,7 @@ import { IN_APP_REMINDER_COPY, reminderChannel } from '@/src/prayer/reminders'
 import { AppBar, Button, Card, Column, Screen, Txt } from '@/src/components/ui'
 import { Photo } from '@/src/components/Photo'
 import { ProgressRing } from '@/src/components/ProgressRing'
-import { gratitudeStreak, streakMessage, weekMarks } from '@/src/journal/streak'
+import { gratitudeStreak, isPaused, streakLine, weekMarks } from '@/src/journal/streak'
 import { prayersFor } from '@/src/prayer/catalog'
 import { usePrefs } from '@/src/preferences/store'
 import { shareVerseImage } from '@/src/share/verseImage'
@@ -52,7 +52,10 @@ export default function TodayScreen() {
   const [shareNote, setShareNote] = useState<string | null>(null)
   const [listening, setListening] = useState(false)
   const support = encouragementFor(mood ?? 'calm')
+  const quietStreak = usePrefs((state) => state.quietStreak)
+  const pauseUntil = usePrefs((state) => state.pauseUntil)
   const streak = gratitudeStreak(openedDays, day)
+  const streakText = streakLine(streak, quietStreak, isPaused(day, pauseUntil))
   const marks = weekMarks(openedDays, day)
 
   useEffect(() => {
@@ -83,7 +86,7 @@ export default function TodayScreen() {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
           <View style={{ flex: 1, gap: 6 }}>
             <Txt size={34} weight={700} serif>{greeting}</Txt>
-            <Txt color={colors.muted}>{streakMessage(streak)}</Txt>
+            <Txt color={colors.muted}>{streakText}</Txt>
           </View>
           <ProgressRing done={Number(checks.verse) + Number(checks.teaching) + Number(checks.prayer)} total={3} />
         </View>
