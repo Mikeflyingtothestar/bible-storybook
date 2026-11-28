@@ -2,9 +2,18 @@ import { Platform } from 'react-native'
 
 import { IN_APP_REMINDER_COPY, parseRemindTime, type ReminderSlot } from './reminders'
 
-const IDS: Record<'morning' | 'evening', string> = {
+const IDS = {
   morning: 'prayer-morning',
+  midday: 'prayer-midday',
   evening: 'prayer-evening',
+} as const
+
+type NotifySlot = keyof typeof IDS
+
+function reminderCopy(slot: NotifySlot): { title: string; body: string } {
+  if (slot === 'morning') return { title: 'A quiet morning', body: 'A short prayer is ready when you are.' }
+  if (slot === 'midday') return { title: 'A quiet midday', body: 'A short pause is here if you want it.' }
+  return { title: 'A quiet evening', body: 'The day can close. A short prayer is here if you want it.' }
 }
 
 let handlerReady = false
@@ -16,7 +25,7 @@ export type ReminderSync = { ok: boolean; message: string }
  * Permission is requested only when a slot is turned on.
  * The website does not ask, and does not schedule anything.
  */
-export async function syncPrayerReminder(slot: 'morning' | 'evening', enabled: boolean, hhmm: string): Promise<ReminderSync> {
+export async function syncPrayerReminder(slot: NotifySlot, enabled: boolean, hhmm: string): Promise<ReminderSync> {
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') {
     return {
       ok: true,
@@ -59,8 +68,8 @@ export async function syncPrayerReminder(slot: 'morning' | 'evening', enabled: b
   await Notifications.scheduleNotificationAsync({
     identifier: IDS[slot],
     content: {
-      title: slot === 'morning' ? 'A quiet morning' : 'A quiet evening',
-      body: slot === 'morning' ? 'A short prayer is ready when you are.' : 'The day can close. A short prayer is here if you want it.',
+      title: reminderCopy(slot).title,
+      body: reminderCopy(slot).body,
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,

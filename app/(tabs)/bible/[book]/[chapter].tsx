@@ -1,13 +1,16 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useLocalSearchParams, useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Platform, Pressable, ScrollView, View } from 'react-native'
 
 import { bookFromParam, neighborChapter } from '@/src/bible/catalog'
 import { cachedChapter, chapterQueryKey, loadChapter, type LoadedVerse } from '@/src/bible/load'
 import { SAMPLE_LABEL } from '@/src/bible/sample'
 import { ListenBar } from '@/src/components/ListenBar'
+import { ReadingComfort } from '@/src/components/ReadingComfort'
 import { AppBar, ThemeSwitcher, Txt } from '@/src/components/ui'
+import { rememberChapter } from '@/src/library/shelves'
+import { scrollBehavior, verseLetterSpacing, verseLineHeight } from '@/src/reading/comfort'
 import { VerseSheet } from '@/src/components/VerseSheet'
 import { usePrefs } from '@/src/preferences/store'
 import { useReadingSession } from '@/src/session/useReadingSession'
@@ -23,6 +26,11 @@ export default function ChapterReader() {
   const textScale = usePrefs((state) => state.textScale)
   const setTextScale = usePrefs((state) => state.setTextScale)
   const setLastPosition = usePrefs((state) => state.setLastPosition)
+  const recentChapters = usePrefs((state) => state.recentChapters)
+  const setRecentChapters = usePrefs((state) => state.setRecentChapters)
+  const lineSpacing = usePrefs((state) => state.lineSpacing)
+  const dyslexiaFont = usePrefs((state) => state.dyslexiaFont)
+  const reduceMotion = usePrefs((state) => state.reduceMotion)
   const { colors } = useAppTheme()
   const info = bookFromParam(book)
   const osis = info?.osis ?? book
@@ -47,9 +55,13 @@ export default function ChapterReader() {
     setActiveVerse(null)
   }
 
+  const recentRef = useRef(recentChapters)
+  recentRef.current = recentChapters
   useEffect(() => {
     if (!info) return
     setLastPosition({ version, book: info.osis, chapter })
+    const nextRecent = rememberChapter(recentRef.current, { version, book: info.osis, chapter })
+    if (nextRecent !== recentRef.current) setRecentChapters(nextRecent)
     const next = neighborChapter(info.osis, chapter, 1)
     if (!next) return
     void client.prefetchQuery({
@@ -57,14 +69,14 @@ export default function ChapterReader() {
       queryFn: () => loadChapter(version, next.osis, next.chapter),
       staleTime: 10 * 60_000,
     })
-  }, [version, book, chapter, info, setLastPosition, client])
+  }, [version, book, chapter, info, setLastPosition, setRecentChapters, client])
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined' || !loaded) return
     const hash = window.location.hash.replace(/^#/, '')
     if (!/^\d+$/.test(hash)) return
-    document.getElementById(`v${hash}`)?.scrollIntoView({ block: 'center' })
-  }, [loaded])
+    document.getElementById(`v${hash}`)?.scrollIntoView({ block: 'center', behavior: scrollBehavior(reduceMotion) })
+  }, [loaded, reduceMotion])
 
   useReadingSession({ chapterId: loaded?.chapterId ?? null, mode: 'text', completed: finished, enabled: Boolean(loaded) })
 
@@ -90,6 +102,8 @@ export default function ChapterReader() {
   }
 
   const fontSize = Math.round(20 * textScale)
+  const lineHeight = verseLineHeight(fontSize, lineSpacing)
+  const letterSpacing = verseLetterSpacing(dyslexiaFont)
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -97,6 +111,7 @@ export default function ChapterReader() {
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View style={{ width: '100%', maxWidth: 680, alignSelf: 'center', paddingHorizontal: 20, gap: 14 }}>
           <ThemeSwitcher />
+          <ReadingComfort />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {(['WEB', 'KJV'] as const).map((code) => (
               <Pressable
@@ -172,11 +187,11 @@ export default function ChapterReader() {
                   borderLeftColor: colors.accent,
                 }}
               >
-                <Txt serif size={fontSize} style={{ lineHeight: Math.round(fontSize * 1.75) }}>
-                  <Txt serif size={Math.max(12, Math.round(fontSize * 0.62))} weight={700} color={colors.accent}>
+                <Txt serif={!dyslexiaFont} size={fontSize} style={{ lineHeight, letterSpacing }}>
+                  <Txt serif={!dyslexiaFont} size={Math.max(12, Math.round(fontSize * 0.62))} weight={700} color={colors.accent} style={{ letterSpacing }}>
                     {verse.number}{' '}
                   </Txt>
-                  <Txt serif size={fontSize} illuminated={verse.number === 1 && /^[A-Za-zÀ-ÿ]/.test(verse.text)} style={{ lineHeight: Math.round(fontSize * 1.75) }}>
+                  <Txt serif={!dyslexiaFont} size={fontSize} illuminated={verse.number === 1 && !dyslexiaFont && /^[A-Za-zÀ-ÿ]/.test(verse.text)} style={{ lineHeight, letterSpacing }}>
                     {verse.text}
                   </Txt>
                 </Txt>

@@ -13,11 +13,11 @@ import { useAppTheme } from '@/src/theme/ThemeProvider'
 const NAV = [
   { href: '/home' as const, label: 'Today', icon: 'sun' as const },
   { href: '/bible' as const, label: 'Bible', icon: 'book-open' as const },
-  { href: '/companion' as const, label: 'Companion', icon: 'message-circle' as const },
+  { href: '/library' as const, label: 'Library', icon: 'layers' as const },
   { href: '/pray' as const, label: 'Pray', icon: 'feather' as const },
+  { href: '/companion' as const, label: 'Ask', icon: 'message-circle' as const },
   { href: '/journal' as const, label: 'Journal', icon: 'edit-3' as const },
-  { href: '/me' as const, label: 'More', icon: 'grid' as const },
-  { href: '/community' as const, label: 'Community', icon: 'users' as const },
+  { href: '/me' as const, label: 'You', icon: 'user' as const },
 ]
 
 function Sidebar() {
@@ -80,15 +80,16 @@ export default function TabLayout() {
         >
           <Tabs.Screen name="home" options={{ title: 'Today' }} />
           <Tabs.Screen name="bible" options={{ title: 'Bible' }} />
-          <Tabs.Screen name="companion" options={{ title: 'Ask' }} />
+          <Tabs.Screen name="library" options={{ title: 'Library' }} />
           <Tabs.Screen name="pray" options={{ title: 'Pray' }} />
-          <Tabs.Screen name="journal" options={{ title: 'Journal' }} />
+          <Tabs.Screen name="companion" options={{ title: 'Ask', tabBarButton: () => null }} />
+          <Tabs.Screen name="journal" options={{ title: 'Journal', tabBarButton: () => null }} />
           <Tabs.Screen name="stories" options={{ title: 'Stories', tabBarButton: () => null }} />
           <Tabs.Screen name="family" options={{ title: 'Family', tabBarButton: () => null }} />
           <Tabs.Screen name="community" options={{ title: 'Community', tabBarButton: () => null }} />
           <Tabs.Screen name="learn" options={{ title: 'Learn', tabBarButton: () => null }} />
           <Tabs.Screen name="seasons" options={{ title: 'Seasons', tabBarButton: () => null }} />
-          <Tabs.Screen name="me" options={{ title: 'More' }} />
+          <Tabs.Screen name="me" options={{ title: 'You' }} />
         </Tabs>
       </View>
     </View>
@@ -98,10 +99,9 @@ export default function TabLayout() {
 const PHONE_TABS = [
   { name: 'home', label: 'Today', icon: 'sun' as const },
   { name: 'bible', label: 'Bible', icon: 'book-open' as const },
-  { name: 'companion', label: 'Ask', icon: 'message-circle' as const },
+  { name: 'library', label: 'Library', icon: 'layers' as const },
   { name: 'pray', label: 'Pray', icon: 'feather' as const },
-  { name: 'journal', label: 'Journal', icon: 'edit-3' as const },
-  { name: 'me', label: 'More', icon: 'grid' as const },
+  { name: 'me', label: 'You', icon: 'user' as const },
 ]
 
 function PhoneTabs({

@@ -36,7 +36,7 @@ export async function listGratitudeDates(userId: string): Promise<string[]> {
   return (data as { local_date: string }[]).map((row) => row.local_date)
 }
 
-export async function savePrayerReminder(userId: string, slot: 'morning' | 'evening', enabled: boolean, time: string): Promise<DataError | null> {
+export async function savePrayerReminder(userId: string, slot: 'morning' | 'evening' | 'meals', enabled: boolean, time: string): Promise<DataError | null> {
   if (!/^\d{2}:\d{2}$/.test(time)) return { code: 'validation', message: 'Use a time like 07:30.' }
   const { error } = await supabase.from('prayer_reminders').upsert(
     { user_id: userId, slot, enabled, remind_time: `${time}:00` },

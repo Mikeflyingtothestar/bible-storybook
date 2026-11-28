@@ -4,7 +4,10 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
 import type { VersionCode } from '../bible/catalog'
+import type { RecentChapter } from '../library/shelves'
 import type { PrayerItem } from '../prayer/list'
+import type { RhythmMinutes } from '../prayer/rhythm'
+import type { LineSpacing } from '../reading/comfort'
 import type { ThemePreference } from '../theme/tokens'
 
 export type DailyGoal = 5 | 10 | 15
@@ -31,6 +34,7 @@ type Preferences = {
   dailyGoalMin: DailyGoal
   onboardingDone: boolean
   lastPosition: LastPosition | null
+  recentChapters: RecentChapter[]
   intentions: Intention[]
   today: TodayChecks
   openedDays: string[]
@@ -39,10 +43,16 @@ type Preferences = {
   morningReminder: boolean
   morningFired: string
   eveningFired: string
+  middayFired: string
   preferredTime: 'morning' | 'evening' | 'flexible'
   morningTime: string
   eveningTime: string
-  prayerMinutes: 2 | 5 | 10
+  middayTime: string
+  middayReminder: boolean
+  prayerMinutes: RhythmMinutes
+  lineSpacing: LineSpacing
+  dyslexiaFont: boolean
+  reduceMotion: boolean
   quietStreak: boolean
   pauseUntil: string
   prayers: PrayerItem[]
@@ -55,6 +65,7 @@ type Preferences = {
   setDailyGoalMin: (dailyGoalMin: DailyGoal) => void
   setOnboardingDone: (onboardingDone: boolean) => void
   setLastPosition: (lastPosition: LastPosition) => void
+  setRecentChapters: (recentChapters: RecentChapter[]) => void
   setIntentions: (intentions: Intention[]) => void
   toggleIntention: (intention: Intention) => void
   markToday: (day: string, key: 'verse' | 'teaching' | 'prayer' | 'journal') => void
@@ -62,11 +73,16 @@ type Preferences = {
   setLikedVerse: (likedVerse: string | null) => void
   setEveningReminder: (eveningReminder: boolean) => void
   setMorningReminder: (morningReminder: boolean) => void
-  markReminderFired: (slot: 'morning' | 'evening', day: string) => void
+  markReminderFired: (slot: 'morning' | 'evening' | 'midday', day: string) => void
   setPreferredTime: (preferredTime: 'morning' | 'evening' | 'flexible') => void
   setMorningTime: (morningTime: string) => void
   setEveningTime: (eveningTime: string) => void
-  setPrayerMinutes: (prayerMinutes: 2 | 5 | 10) => void
+  setMiddayTime: (middayTime: string) => void
+  setMiddayReminder: (middayReminder: boolean) => void
+  setPrayerMinutes: (prayerMinutes: RhythmMinutes) => void
+  setLineSpacing: (lineSpacing: LineSpacing) => void
+  setDyslexiaFont: (dyslexiaFont: boolean) => void
+  setReduceMotion: (reduceMotion: boolean) => void
   setQuietStreak: (quietStreak: boolean) => void
   setPauseUntil: (pauseUntil: string) => void
   setPrayers: (prayers: PrayerItem[]) => void
@@ -110,6 +126,7 @@ export const usePrefs = create<Preferences>()(
       dailyGoalMin: 10,
       onboardingDone: false,
       lastPosition: null,
+      recentChapters: [],
       intentions: [],
       today: { day: '', verse: false, teaching: false, prayer: false, journal: false },
       openedDays: [],
@@ -118,10 +135,16 @@ export const usePrefs = create<Preferences>()(
       morningReminder: false,
       morningFired: '',
       eveningFired: '',
+      middayFired: '',
       preferredTime: 'flexible',
       morningTime: '07:30',
       eveningTime: '21:00',
+      middayTime: '12:30',
+      middayReminder: false,
       prayerMinutes: 5,
+      lineSpacing: 'regular',
+      dyslexiaFont: false,
+      reduceMotion: false,
       quietStreak: false,
       pauseUntil: '',
       prayers: [],
@@ -134,6 +157,7 @@ export const usePrefs = create<Preferences>()(
       setDailyGoalMin: (dailyGoalMin) => set({ dailyGoalMin }),
       setOnboardingDone: (onboardingDone) => set({ onboardingDone }),
       setLastPosition: (lastPosition) => set({ lastPosition }),
+      setRecentChapters: (recentChapters) => set({ recentChapters }),
       setIntentions: (intentions) => set({ intentions }),
       toggleIntention: (intention) =>
         set((state) => ({
@@ -150,11 +174,17 @@ export const usePrefs = create<Preferences>()(
       setLikedVerse: (likedVerse) => set({ likedVerse }),
       setEveningReminder: (eveningReminder) => set({ eveningReminder }),
       setMorningReminder: (morningReminder) => set({ morningReminder }),
-      markReminderFired: (slot, day) => set(slot === 'morning' ? { morningFired: day } : { eveningFired: day }),
+      markReminderFired: (slot, day) =>
+        set(slot === 'morning' ? { morningFired: day } : slot === 'midday' ? { middayFired: day } : { eveningFired: day }),
       setPreferredTime: (preferredTime) => set({ preferredTime }),
       setMorningTime: (morningTime) => set({ morningTime }),
       setEveningTime: (eveningTime) => set({ eveningTime }),
+      setMiddayTime: (middayTime) => set({ middayTime }),
+      setMiddayReminder: (middayReminder) => set({ middayReminder }),
       setPrayerMinutes: (prayerMinutes) => set({ prayerMinutes }),
+      setLineSpacing: (lineSpacing) => set({ lineSpacing }),
+      setDyslexiaFont: (dyslexiaFont) => set({ dyslexiaFont }),
+      setReduceMotion: (reduceMotion) => set({ reduceMotion }),
       setQuietStreak: (quietStreak) => set({ quietStreak }),
       setPauseUntil: (pauseUntil) => set({ pauseUntil }),
       setPrayers: (prayers) => set({ prayers }),
@@ -175,6 +205,7 @@ export const usePrefs = create<Preferences>()(
         dailyGoalMin: state.dailyGoalMin,
         onboardingDone: state.onboardingDone,
         lastPosition: state.lastPosition,
+        recentChapters: state.recentChapters,
         intentions: state.intentions,
         today: state.today,
         openedDays: state.openedDays,
@@ -183,10 +214,16 @@ export const usePrefs = create<Preferences>()(
         morningReminder: state.morningReminder,
         morningFired: state.morningFired,
         eveningFired: state.eveningFired,
+        middayFired: state.middayFired,
         preferredTime: state.preferredTime,
         morningTime: state.morningTime,
         eveningTime: state.eveningTime,
+        middayTime: state.middayTime,
+        middayReminder: state.middayReminder,
         prayerMinutes: state.prayerMinutes,
+        lineSpacing: state.lineSpacing,
+        dyslexiaFont: state.dyslexiaFont,
+        reduceMotion: state.reduceMotion,
         quietStreak: state.quietStreak,
         pauseUntil: state.pauseUntil,
         prayers: state.prayers,

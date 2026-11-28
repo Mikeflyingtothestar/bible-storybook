@@ -9,10 +9,9 @@ import { Txt } from './ui'
 const LINKS = [
   { href: '/home' as const, label: 'Today' },
   { href: '/bible' as const, label: 'Bible' },
-  { href: '/companion' as const, label: 'Companion' },
+  { href: '/library' as const, label: 'Library' },
   { href: '/pray' as const, label: 'Pray' },
-  { href: '/journal' as const, label: 'Journal' },
-  { href: '/me' as const, label: 'More' },
+  { href: '/me' as const, label: 'You' },
 ]
 
 export function WebNav() {

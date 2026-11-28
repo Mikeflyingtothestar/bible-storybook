@@ -9,13 +9,12 @@ import { usePrefs } from '@/src/preferences/store'
 import { distressDetected } from '@/src/companion/answer'
 import { PRAYERS } from '@/src/prayer/catalog'
 import { activePrayers, addPrayer, markAnswered, removePrayer } from '@/src/prayer/list'
+import { prayerScript, RHYTHM_MINUTES, rhythmMinutes } from '@/src/prayer/rhythm'
 import { InAppReminder } from '@/src/prayer/InAppReminder'
 import { syncPrayerReminder } from '@/src/prayer/notify'
 import { IN_APP_REMINDER_COPY, parseRemindTime, reminderChannel } from '@/src/prayer/reminders'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
 import { speakText, stopSpeaking } from '@/src/voice/speak'
-
-const LENGTHS = [2, 5, 10] as const
 
 export default function PrayScreen() {
   const { colors } = useAppTheme()
@@ -23,11 +22,15 @@ export default function PrayScreen() {
   const morningTime = usePrefs((state) => state.morningTime)
   const eveningTime = usePrefs((state) => state.eveningTime)
   const morningOn = usePrefs((state) => state.morningReminder)
+  const middayOn = usePrefs((state) => state.middayReminder)
   const eveningOn = usePrefs((state) => state.eveningReminder)
-  const minutes = usePrefs((state) => state.prayerMinutes)
+  const middayTime = usePrefs((state) => state.middayTime)
+  const minutes = rhythmMinutes(usePrefs((state) => state.prayerMinutes))
   const setMorningTime = usePrefs((state) => state.setMorningTime)
+  const setMiddayTime = usePrefs((state) => state.setMiddayTime)
   const setEveningTime = usePrefs((state) => state.setEveningTime)
   const setMorningOn = usePrefs((state) => state.setMorningReminder)
+  const setMiddayOn = usePrefs((state) => state.setMiddayReminder)
   const setEveningOn = usePrefs((state) => state.setEveningReminder)
   const setMinutes = usePrefs((state) => state.setPrayerMinutes)
   const prayers = usePrefs((state) => state.prayers)
@@ -37,40 +40,46 @@ export default function PrayScreen() {
   const [listNote, setListNote] = useState<string | null>(null)
   const [crisis, setCrisis] = useState(false)
   const morning = PRAYERS.find((prayer) => prayer.id === 'morning-light')
+  const midday = PRAYERS.find((prayer) => prayer.id === 'meal-thanks')
   const night = PRAYERS.find((prayer) => prayer.id === 'evening-rest')
   const [note, setNote] = useState<string | null>(null)
 
-  function saveTime(kind: 'morning' | 'evening', value: string) {
+  function saveTime(kind: 'morning' | 'midday' | 'evening', value: string) {
     const parsed = parseRemindTime(value)
     if (!parsed) {
       setNote('Use a 24-hour time, such as 07:30 or 21:00.')
       return
     }
     if (kind === 'morning') setMorningTime(parsed)
+    else if (kind === 'midday') setMiddayTime(parsed)
     else setEveningTime(parsed)
-    const enabled = kind === 'morning' ? morningOn : eveningOn
+    const enabled = kind === 'morning' ? morningOn : kind === 'midday' ? middayOn : eveningOn
+    const stored = kind === 'midday' ? 'meals' : kind
     if (enabled) {
       void syncPrayerReminder(kind, true, parsed).then(async (result) => {
         setNote(result.message)
-        if (result.ok && user) await savePrayerReminder(user.id, kind, true, parsed)
+        if (result.ok && user) await savePrayerReminder(user.id, stored, true, parsed)
       })
       return
     }
     setNote(reminderChannel(Platform.OS) === 'in-app' ? 'Time saved on this device. ' + IN_APP_REMINDER_COPY : 'Time saved on this phone.')
   }
 
-  function toggle(kind: 'morning' | 'evening') {
-    const next = kind === 'morning' ? !morningOn : !eveningOn
-    const time = kind === 'morning' ? morningTime : eveningTime
+  function toggle(kind: 'morning' | 'midday' | 'evening') {
+    const next = kind === 'morning' ? !morningOn : kind === 'midday' ? !middayOn : !eveningOn
+    const time = kind === 'morning' ? morningTime : kind === 'midday' ? middayTime : eveningTime
     if (kind === 'morning') setMorningOn(next)
+    else if (kind === 'midday') setMiddayOn(next)
     else setEveningOn(next)
+    const stored = kind === 'midday' ? 'meals' : kind
     void syncPrayerReminder(kind, next, time).then(async (result) => {
       if (!result.ok) {
         if (kind === 'morning') setMorningOn(false)
+        else if (kind === 'midday') setMiddayOn(false)
         else setEveningOn(false)
       }
       setNote(result.message)
-      if (result.ok && user) await savePrayerReminder(user.id, kind, next, time)
+      if (result.ok && user) await savePrayerReminder(user.id, stored, next, time)
     })
   }
 
@@ -92,8 +101,8 @@ export default function PrayScreen() {
   }
 
   function listen(title: string, body: string, verse: string) {
-    const script = minutes === 2 ? body : minutes === 5 ? `${body} ${verse}` : `${title}. ${body} ${verse} Rest here for a moment.`
-    speakText(script, minutes === 2 ? 1 : 0.9)
+    const script = prayerScript(minutes, title, body, verse)
+    speakText(script.text, script.rate)
     markToday(new Date().toISOString().slice(0, 10), 'prayer')
   }
 
@@ -102,15 +111,17 @@ export default function PrayScreen() {
       <AppBar title="Pray" />
       <Column width={720} style={{ gap: 16 }}>
         <Txt size={34} weight={700} serif>
-          Morning and night
+          Morning, midday, and night
         </Txt>
-        <Txt color={colors.muted}>Set your own times. Pick 2, 5 or 10 minutes. Nothing is billed weekly. {reminderChannel(Platform.OS) === 'in-app' ? IN_APP_REMINDER_COPY : 'A reminder asks this phone for permission only when you turn it on.'}</Txt>
+        <Txt color={colors.muted}>Set your own times. Pick 1, 3, 5, or 10 minutes. Nothing is billed weekly. {reminderChannel(Platform.OS) === 'in-app' ? IN_APP_REMINDER_COPY : 'A reminder asks this phone for permission only when you turn it on.'}</Txt>
         <InAppReminder slot="morning" enabled={morningOn} time={morningTime} />
+        <InAppReminder slot="midday" enabled={middayOn} time={middayTime} />
         <InAppReminder slot="evening" enabled={eveningOn} time={eveningTime} />
         <ReminderSwitch label="Morning reminder" on={morningOn} onPress={() => toggle('morning')} />
+        <ReminderSwitch label="Midday reminder" on={middayOn} onPress={() => toggle('midday')} />
         <ReminderSwitch label="Evening reminder" on={eveningOn} onPress={() => toggle('evening')} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {LENGTHS.map((length) => (
+          {RHYTHM_MINUTES.map((length) => (
             <Pressable key={length} accessibilityRole="button" accessibilityLabel={`${length} minutes`} onPress={() => setMinutes(length)} style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: minutes === length ? colors.accent : colors.surface }}>
               <Txt weight={700} color={minutes === length ? colors.onAccent : colors.text}>{length} min</Txt>
             </Pressable>
@@ -120,6 +131,7 @@ export default function PrayScreen() {
           </Pressable>
         </View>
         <PrayerCard title="Morning" time={morningTime} onTime={(value) => saveTime('morning', value)} body={morning?.body ?? ''} verse={`${morning?.verse.label}. ${morning?.verse.text}`} onListen={() => listen('Morning', morning?.body ?? '', morning?.verse.text ?? '')} />
+        <PrayerCard title="Midday" time={middayTime} onTime={(value) => saveTime('midday', value)} body={midday?.body ?? ''} verse={`${midday?.verse.label}. ${midday?.verse.text}`} onListen={() => listen('Midday', midday?.body ?? '', midday?.verse.text ?? '')} />
         <PrayerCard title="Night" time={eveningTime} onTime={(value) => saveTime('evening', value)} body={night?.body ?? ''} verse={`${night?.verse.label}. ${night?.verse.text}`} onListen={() => listen('Night', night?.body ?? '', night?.verse.text ?? '')} />
         {note ? <Txt>{note}</Txt> : null}
         <Card>
