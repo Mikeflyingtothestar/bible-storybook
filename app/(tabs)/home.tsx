@@ -12,6 +12,7 @@ import { IN_APP_REMINDER_COPY, reminderChannel } from '@/src/prayer/reminders'
 import { AppBar, Button, Card, Column, Screen, Txt } from '@/src/components/ui'
 import { Photo } from '@/src/components/Photo'
 import { ProgressRing } from '@/src/components/ProgressRing'
+import { bookByOsis } from '@/src/bible/catalog'
 import { gratitudeStreak, isPaused, streakLine, weekMarks } from '@/src/journal/streak'
 import { prayersFor } from '@/src/prayer/catalog'
 import { usePrefs } from '@/src/preferences/store'
@@ -58,6 +59,8 @@ export default function TodayScreen() {
   const streak = gratitudeStreak(openedDays, day)
   const streakText = streakLine(streak, quietStreak, isPaused(day, pauseUntil))
   const marks = weekMarks(openedDays, day)
+  const last = usePrefs((state) => state.lastPosition)
+  const lastBook = last ? bookByOsis(last.book) : undefined
 
   useEffect(() => {
     markOpened(day)
@@ -91,6 +94,13 @@ export default function TodayScreen() {
           </View>
           <ProgressRing done={Number(checks.verse) + Number(checks.teaching) + Number(checks.prayer)} total={3} />
         </View>
+        {last && lastBook ? (
+          <Link href={`/bible/${last.book}/${last.chapter}`} asChild>
+            <Pressable accessibilityRole="link" accessibilityLabel={`Continue in ${lastBook.name}`} testID="home-continue" style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Txt weight={700} color={colors.accent}>Continue in {lastBook.name}, chapter {last.chapter}</Txt>
+            </Pressable>
+          </Link>
+        ) : null}
         {seasonId ? (
           <Card>
             <Txt weight={700}>{seasonWindow(seasonId).title} is open</Txt>

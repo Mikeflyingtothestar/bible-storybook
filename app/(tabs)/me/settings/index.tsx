@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Platform, Pressable, View } from 'react-native'
 
 import { useAuth } from '@/src/auth/AuthProvider'
+import { ReadingComfort } from '@/src/components/ReadingComfort'
 import { AppBar, Button, Column, Field, Screen, ThemeSwitcher, Txt } from '@/src/components/ui'
 import { VERSIONS, type VersionCode } from '@/src/bible/catalog'
 import { supabase } from '@/src/lib/supabase'
@@ -62,6 +63,8 @@ export default function SettingsScreen() {
       <Column width={640} style={{ gap: 16 }}>
         <Txt weight={800}>Theme</Txt>
         <ThemeSwitcher />
+        <Txt weight={800}>Reading comfort</Txt>
+        <ReadingComfort />
         <Txt weight={800}>Text size {prefs.textScale.toFixed(2)}</Txt>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Button label="Smaller" variant="quiet" onPress={() => prefs.setTextScale(Number((prefs.textScale - 0.25).toFixed(2)))} />

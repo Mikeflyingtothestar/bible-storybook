@@ -51,7 +51,7 @@ const FEATURES: { icon: keyof typeof Feather.glyphMap; title: string; body: stri
   { icon: 'sun', title: 'Today', body: 'A short daily verse, teaching and prayer. A few minutes, then you are done.', image: 'sunrise' },
   { icon: 'book-open', title: 'Bible', body: 'Public-domain text you can read at your own pace, with a calm type size.', image: 'leaves' },
   { icon: 'message-circle', title: 'Companion', body: 'Plain answers that cite chapter and verse, and say when they might be wrong.', image: 'water' },
-  { icon: 'feather', title: 'Prayer', body: 'Morning and night, at times you choose, in 2, 5 or 10 minutes.', image: 'sunrise' },
+  { icon: 'feather', title: 'Prayer', body: 'Morning, midday, and night, at times you choose, in 1, 3, 5, or 10 minutes.', image: 'sunrise' },
   { icon: 'moon', title: 'Sleep', body: 'One free wind-down, a narrated scripture story, and a timer that fades.', image: 'water' },
   { icon: 'edit-3', title: 'Journal', body: 'Gratitude prompts and an optional nightly reflection. Private to you.', image: 'leaves' },
   { icon: 'layers', title: 'Learn', body: 'Short tracks for anxiety, sleep and a prayer habit, with light quizzes.', image: 'leaves' },
