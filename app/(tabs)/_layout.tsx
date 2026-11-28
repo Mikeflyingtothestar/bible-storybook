@@ -82,6 +82,7 @@ export default function TabLayout() {
           <Tabs.Screen name="stories" options={{ title: 'Stories', tabBarButton: () => null }} />
           <Tabs.Screen name="family" options={{ title: 'Family', tabBarButton: () => null }} />
           <Tabs.Screen name="learn" options={{ title: 'Learn', tabBarButton: () => null }} />
+          <Tabs.Screen name="seasons" options={{ title: 'Seasons', tabBarButton: () => null }} />
           <Tabs.Screen name="me" options={{ title: 'More' }} />
         </Tabs>
       </View>

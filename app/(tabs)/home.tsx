@@ -17,6 +17,7 @@ import { prayersFor } from '@/src/prayer/catalog'
 import { usePrefs } from '@/src/preferences/store'
 import { shareVerseImage } from '@/src/share/verseImage'
 import { MOODS, encouragementFor, type Mood } from '@/src/support/mood'
+import { activeSeason, calendarDay, seasonWindow } from '@/src/seasons/calendar'
 import { dayKey, weekTeaching } from '@/src/teachings/daily'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
 import { speakText, stopSpeaking } from '@/src/voice/speak'
@@ -42,6 +43,8 @@ export default function TodayScreen() {
   const { width } = useWindowDimensions()
   const wide = width >= 1100
   const day = dayKey(new Date())
+  const seasonToday = calendarDay()
+  const seasonId = activeSeason(seasonToday)
   const teaching = weekTeaching(topicsForIntentions(intentions), new Date())
   const prayer = prayersFor(preferred === 'evening' ? 'evening' : 'morning')[0]
   const greeting = preferred === 'evening' ? 'Good evening' : 'Good morning'
@@ -84,6 +87,15 @@ export default function TodayScreen() {
           </View>
           <ProgressRing done={Number(checks.verse) + Number(checks.teaching) + Number(checks.prayer)} total={3} />
         </View>
+        {seasonId ? (
+          <Card>
+            <Txt weight={700}>{seasonWindow(seasonId).title} is open</Txt>
+            <Txt color={colors.muted}>One reading and a short prayer. The shared count stays anonymous.</Txt>
+            <Link href={`/seasons/${seasonId}`} asChild>
+              <Button label={`Open ${seasonWindow(seasonId).title}`} testID="open-season" />
+            </Link>
+          </Card>
+        ) : null}
         <View style={{ flexDirection: wide ? 'row' : 'column', gap: 16, alignItems: 'flex-start' }}>
         <View style={{ flex: 1, minWidth: 0, width: wide ? undefined : '100%', gap: 16 }}>
         <View style={{ borderRadius: 28, overflow: 'hidden', position: 'relative', minHeight: 280 }}>
