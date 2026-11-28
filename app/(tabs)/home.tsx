@@ -16,7 +16,7 @@ import { gratitudeStreak, isPaused, streakLine, weekMarks } from '@/src/journal/
 import { prayersFor } from '@/src/prayer/catalog'
 import { usePrefs } from '@/src/preferences/store'
 import { shareVerseImage } from '@/src/share/verseImage'
-import { MOODS, encouragementFor, type Mood } from '@/src/support/mood'
+import { MOODS, encouragementFor, routeForMood, type Mood } from '@/src/support/mood'
 import { activeSeason, calendarDay, seasonWindow } from '@/src/seasons/calendar'
 import { dayKey, weekTeaching } from '@/src/teachings/daily'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
@@ -54,6 +54,7 @@ export default function TodayScreen() {
   const support = encouragementFor(mood ?? 'calm')
   const quietStreak = usePrefs((state) => state.quietStreak)
   const pauseUntil = usePrefs((state) => state.pauseUntil)
+  const feel = mood ? routeForMood(mood) : null
   const streak = gratitudeStreak(openedDays, day)
   const streakText = streakLine(streak, quietStreak, isPaused(day, pauseUntil))
   const marks = weekMarks(openedDays, day)
@@ -159,7 +160,7 @@ export default function TodayScreen() {
           </View>
         </Card>
         <Card>
-          <Txt weight={700}>How are you arriving?</Txt>
+          <Txt weight={700}>For how you feel</Txt>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             {MOODS.map((item) => (
               <Pressable key={item} accessibilityRole="button" accessibilityLabel={item} onPress={() => setMood(item as Mood)} style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 999, justifyContent: 'center', backgroundColor: mood === item ? colors.accent : colors.surface }}>
@@ -167,7 +168,18 @@ export default function TodayScreen() {
               </Pressable>
             ))}
           </View>
-          <Txt color={colors.muted}>{support.text} {support.verse.label}</Txt>
+          {feel ? (
+            <>
+              <Txt color={colors.muted}>{support.text} {support.verse.label}</Txt>
+              <Link href={feel.href} asChild>
+                <Pressable accessibilityRole="link" accessibilityLabel={feel.label} testID="mood-route" style={{ minHeight: 44, justifyContent: 'center' }}>
+                  <Txt weight={700} color={colors.accent}>{feel.label}</Txt>
+                </Pressable>
+              </Link>
+            </>
+          ) : (
+            <Txt color={colors.muted}>Choose a word. One short place will open for it.</Txt>
+          )}
         </Card>
         <InAppReminder slot="evening" enabled={reminder} time={eveningTime} />
         <Card>
