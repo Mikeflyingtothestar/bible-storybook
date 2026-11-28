@@ -70,7 +70,7 @@ test.describe('qa', () => {
     await page.getByRole('link', { name: 'Stories' }).click()
     await expect(page.getByRole('link', { name: 'Creation' })).toBeVisible()
     await page.getByRole('link', { name: 'Creation' }).click()
-    await expect(page.getByText('A beginning')).toBeVisible()
+    await expect(page.getByText('A beginning', { exact: true })).toBeVisible()
     await expect(page.getByText(/God created the heavens/)).toBeVisible()
 
     await page.goto('bedtime/play/psalm-23')
