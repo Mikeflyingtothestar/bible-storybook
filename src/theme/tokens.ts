@@ -54,18 +54,25 @@ export type ThemeColors = {
   }
 }
 
+/** Light is a clean white page. Dark is a deep listening surface. Sepia is the vintage paper theme. */
+export function themeFromQuery(value: string | null): ThemePreference | null {
+  if (value === 'vintage') return 'sepia'
+  if (value === 'light' || value === 'dark' || value === 'sepia' || value === 'system') return value
+  return null
+}
+
 export const themes: Record<ThemeName, ThemeColors> = {
   light: {
-    bg: '#F7F4EE',
-    surface: '#FFFFFF',
-    text: '#1C1917',
-    muted: '#5C564E',
-    accent: '#0E6B56',
+    bg: '#FFFFFF',
+    surface: '#F2F2F7',
+    text: '#1D1D1F',
+    muted: '#5C5C66',
+    accent: '#0C6B52',
     onAccent: '#FFFFFF',
     gold: '#C4A15A',
-    goldText: '#6A5310',
-    onGold: '#1C1917',
-    border: '#E6E0D6',
+    goldText: '#5C4810',
+    onGold: '#1D1D1F',
+    border: '#E5E5EA',
     danger: '#8C3A32',
     highlight: {
       yellow: '#E8C84A',
@@ -75,16 +82,16 @@ export const themes: Record<ThemeName, ThemeColors> = {
     },
   },
   dark: {
-    bg: '#121614',
-    surface: '#1C2420',
-    text: '#F4F1EA',
-    muted: '#C4BEB4',
-    accent: '#8ED9C4',
-    onAccent: '#10211C',
+    bg: '#121212',
+    surface: '#1A1A1A',
+    text: '#FFFFFF',
+    muted: '#C8C8C8',
+    accent: '#3DDC84',
+    onAccent: '#06210F',
     gold: '#E3C77A',
     goldText: '#E3C77A',
-    onGold: '#1C1917',
-    border: '#2C3832',
+    onGold: '#1A1408',
+    border: '#2A2A2A',
     danger: '#F0B4AE',
     highlight: {
       yellow: '#E3C766',
@@ -94,16 +101,16 @@ export const themes: Record<ThemeName, ThemeColors> = {
     },
   },
   sepia: {
-    bg: '#F6F0E4',
-    surface: '#EBE3D2',
-    text: '#2A241C',
-    muted: '#6A5C48',
-    accent: '#0E6B56',
-    onAccent: '#FFFFFF',
-    gold: '#C4923A',
+    bg: '#F6EBD6',
+    surface: '#EAD9BC',
+    text: '#2B2118',
+    muted: '#6A5344',
+    accent: '#7A5420',
+    onAccent: '#FFF8EE',
+    gold: '#C4A15A',
     goldText: '#5E4510',
-    onGold: '#1A1612',
-    border: '#DDD2BE',
+    onGold: '#1C140C',
+    border: '#D4C2A4',
     danger: '#7A3B32',
     highlight: {
       yellow: '#8A6A12',

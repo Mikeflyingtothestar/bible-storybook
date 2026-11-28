@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { bedtime, themes, type ThemeName } from './tokens'
+import { bedtime, themeFromQuery, themes, type ThemeName } from './tokens'
 import { contrastRatio, meetsAa } from './contrast'
 
 const names: ThemeName[] = ['light', 'dark', 'sepia']
@@ -25,6 +25,13 @@ describe('theme contrast', () => {
         expect(meetsAa(fg, bg), `${name} ${label} ${contrastRatio(fg, bg).toFixed(2)}`).toBe(true)
       }
     }
+  })
+
+  it('treats vintage as the paper theme and ignores unknown names', () => {
+    expect(themeFromQuery('vintage')).toBe('sepia')
+    expect(themeFromQuery('sepia')).toBe('sepia')
+    expect(themeFromQuery('system')).toBe('system')
+    expect(themeFromQuery('neon')).toBeNull()
   })
 
   it('keeps bedtime amber text on the night background', () => {
