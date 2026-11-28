@@ -1,5 +1,6 @@
 import { Link } from 'expo-router'
 import { useState } from 'react'
+import { Pressable } from 'react-native'
 
 import { friendlyAuthError } from '@/src/auth/errors'
 import { Button, Column, Field, Screen, Txt } from '@/src/components/ui'
@@ -30,10 +31,10 @@ export default function ForgotPassword() {
               })
           }}
         />
-        <Link href="/sign-in">
-          <Txt weight={700} color={colors.accent}>
-            Back to sign in
-          </Txt>
+        <Link href="/sign-in" asChild>
+          <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+            <Txt weight={700} color={colors.accent}>Back to sign in</Txt>
+          </Pressable>
         </Link>
       </Column>
     </Screen>

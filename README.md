@@ -2,7 +2,9 @@
 
 A calm, story-book Bible for families. This repository is the phase 1 website and web app: Expo (SDK 58) + Expo Router + TypeScript, built for the web first and structured so iOS and Android can ship from the same code later.
 
-The live Supabase project is `nkpnanqbiehoqgnpmlhh` (Singapore). Migrations `0001`–`0003` are already applied. They live in `supabase/migrations/` and must not be run again.
+The live Supabase project is `nkpnanqbiehoqgnpmlhh` (Singapore). Migrations live in `supabase/migrations/`. Do not re-run a migration that is already applied. `0007_communities.sql` adds church spaces on top of families. Creating one requires an entitlement whose source is `church`. There is no billing, so that source is not granted from the app.
+
+Group screens (communities, prayer walls, sessions, church admin) are the highest plan only. Free, Monthly, Annual, and Family stay as they are. The website shows an upsell, and a preview that does not write.
 
 ## Scripts
 

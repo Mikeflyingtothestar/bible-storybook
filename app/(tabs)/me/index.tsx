@@ -23,6 +23,7 @@ export default function MeScreen() {
           <Nav href="/stories" label="Stories" />
           <Nav href="/bedtime" label="Sleep" />
           <Nav href="/family" label="Family profiles" />
+          <Nav href="/community" label="Community" />
           <Nav href="/me/journey" label="Faith Journey" />
           <Nav href="/me/bookmarks" label="Bookmarks" />
           <Nav href="/me/highlights" label="Highlights and notes" />

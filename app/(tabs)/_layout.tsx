@@ -17,6 +17,7 @@ const NAV = [
   { href: '/pray' as const, label: 'Pray', icon: 'feather' as const },
   { href: '/journal' as const, label: 'Journal', icon: 'edit-3' as const },
   { href: '/me' as const, label: 'More', icon: 'grid' as const },
+  { href: '/community' as const, label: 'Community', icon: 'users' as const },
 ]
 
 function Sidebar() {
@@ -81,6 +82,7 @@ export default function TabLayout() {
           <Tabs.Screen name="journal" options={{ title: 'Journal' }} />
           <Tabs.Screen name="stories" options={{ title: 'Stories', tabBarButton: () => null }} />
           <Tabs.Screen name="family" options={{ title: 'Family', tabBarButton: () => null }} />
+          <Tabs.Screen name="community" options={{ title: 'Community', tabBarButton: () => null }} />
           <Tabs.Screen name="learn" options={{ title: 'Learn', tabBarButton: () => null }} />
           <Tabs.Screen name="me" options={{ title: 'More' }} />
         </Tabs>

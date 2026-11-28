@@ -1,4 +1,5 @@
 import { Link } from 'expo-router'
+import { Pressable } from 'react-native'
 
 import { Column, Screen, Txt } from '@/src/components/ui'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
@@ -14,10 +15,10 @@ export default function MagicLinkSent() {
         <Txt color={colors.muted}>
           If that address can receive mail, a link is on its way. It expires, and the free Supabase mailer only sends a couple of messages an hour until custom SMTP is added.
         </Txt>
-        <Link href="/sign-in">
-          <Txt weight={700} color={colors.accent}>
-            Back to sign in
-          </Txt>
+        <Link href="/sign-in" asChild>
+          <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+            <Txt weight={700} color={colors.accent}>Back to sign in</Txt>
+          </Pressable>
         </Link>
       </Column>
     </Screen>

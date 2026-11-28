@@ -56,7 +56,7 @@ export async function saveTopics(userId: string, topics: string[]): Promise<Data
 
 /** Insert-only. A duplicate email for the same plan is treated as already joined. */
 export async function joinWaitlist(email: string, plan: string): Promise<DataError | null> {
-  if (!isWaitlistPlan(plan)) return { code: 'validation', message: 'Choose Monthly, Annual, or Family.' }
+  if (!isWaitlistPlan(plan)) return { code: 'validation', message: 'Choose Monthly, Annual, Family, or Church.' }
   if (!isWaitlistEmail(email)) return { code: 'validation', message: 'Enter a valid email address.' }
   const { error } = await supabase.from('plan_waitlist').insert({ email: email.trim().toLowerCase(), plan })
   if (error?.code === '23505') return null

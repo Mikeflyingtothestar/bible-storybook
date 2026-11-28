@@ -36,6 +36,7 @@ export default function Paywall() {
           {PLANS.map((plan) => (
             <View key={plan.id} style={{ flexGrow: 1, flexBasis: 260, minWidth: 0 }}>
               <Card style={{ borderWidth: plan.best ? 2 : 1, borderColor: plan.best ? colors.accent : colors.border, gap: 10 }}>
+                {plan.top ? <Txt weight={700} color={colors.accent}>Highest plan</Txt> : null}
                 {plan.best ? <Txt weight={700} color={colors.accent}>Best value</Txt> : null}
                 <Txt size={22} weight={700}>{plan.name}</Txt>
                 <Txt serif size={32}>{plan.price}</Txt>

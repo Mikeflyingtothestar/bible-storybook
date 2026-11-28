@@ -9,7 +9,7 @@ const distDir = path.join(root, 'dist')
 const indexPath = path.join(distDir, 'index.html')
 const site = (process.env.EXPO_PUBLIC_SITE_URL || 'https://mikeflyingtothestar.github.io/bible-storybook').replace(/\/$/, '')
 const title = 'Bible Storybook — a few quiet minutes'
-const description = 'A few quiet minutes for a daily verse, prayer, sleep, and a private journal. Public-domain Bible text. No weekly billing.'
+const description = 'A few quiet minutes for a daily verse, prayer, sleep, and a private journal. Churches use a separate highest plan. Public-domain Bible text. No weekly billing.'
 const image = `${site}/og.webp`
 
 const csp = `default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://nkpnanqbiehoqgnpmlhh.supabase.co https://accounts.google.com https://appleid.apple.com; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' blob:; worker-src 'self' blob:`

@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           Privacy
         </Txt>
         <Txt>
-          Bible Storybook keeps an account, reading sessions, bookmarks, highlights, notes, and family membership in Supabase. Row-level security limits each signed-in person to their own rows. Friends and family see a streak or activity only when you choose that audience.
+          Bible Storybook keeps an account, reading sessions, bookmarks, highlights, notes, family membership, and church membership in Supabase. A church you join can see your name and role there. It cannot see your journal. Row-level security limits each signed-in person to their own rows. Friends and family see a streak or activity only when you choose that audience.
         </Txt>
         <Txt>
           A journal line and a gratitude note are saved to your account only after you sign in and press save. Until then they stay in the browser tab. Mood, the days you opened, and a guest’s companion count stay on this device. They are not uploaded with the waitlist.
