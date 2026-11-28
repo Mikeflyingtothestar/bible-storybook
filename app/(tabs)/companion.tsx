@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Platform, Pressable, ScrollView, TextInput, View, type ViewStyle } from 'react-native'
 
 import { useAuth } from '@/src/auth/AuthProvider'
-import { answerQuestion, COMPANION_DISCLAIMER, type CompanionResult } from '@/src/companion/answer'
+import { answerQuestion, COMPANION_DISCLAIMER, sourceChip, type CompanionResult } from '@/src/companion/answer'
 import { guideFor, TOPIC_GUIDES } from '@/src/companion/library'
 import { callCompanionLlm } from '@/src/companion/llm'
 import { NATURE } from '@/src/art/images'
@@ -125,6 +125,7 @@ export default function CompanionScreen() {
               {result.citations.map((verse) => (
                 <Card key={verse.osisRef}>
                   <Txt weight={700} color={colors.accent}>{verse.label}</Txt>
+                  <Txt size={13} weight={700} color={colors.muted}>{sourceChip(verse)}</Txt>
                   <Txt serif>{verse.text}</Txt>
                 </Card>
               ))}

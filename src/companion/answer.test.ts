@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { answerQuestion, distressDetected } from './answer'
+import { answerQuestion, distressDetected, sourceChip } from './answer'
 import { TOPIC_GUIDES } from './library'
 import { callCompanionLlm, COMPANION_LLM_ENABLED } from './llm'
 import { gratitudeStreak, weekMarks } from '../journal/streak'
@@ -18,6 +18,7 @@ describe('companion answers', () => {
     expect(result.kind).toBe('answer')
     if (result.kind !== 'answer') return
     expect(result.citations.length).toBeGreaterThan(0)
+    expect(sourceChip(result.citations[0]!)).toMatch(/^WEB · /)
     expect(result.citations[0]?.label.length).toBeGreaterThan(3)
     expect(result.reflection.length).toBeGreaterThan(10)
     expect(result.disclaimer.toLowerCase()).toContain('not a therapist')
