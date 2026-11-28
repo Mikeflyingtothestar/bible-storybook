@@ -41,6 +41,7 @@ function expand(route) {
   if (route === '/bible/[book]/[chapter]') {
     return books().flatMap((book) => Array.from({ length: book.chapters }, (_, index) => `/bible/${book.osis}/${index + 1}`))
   }
+  if (route === '/seasons/[season]') return ['/seasons/advent-2026', '/seasons/christmas-2026', '/seasons/lent-2027']
   if (route === '/stories/[slug]') return quotedSlugs('src/stories/catalog.ts').map((slug) => `/stories/${slug}`)
   if (route === '/bedtime/play/[slug]') return quotedSlugs('app/bedtime/index.tsx').map((slug) => `/bedtime/play/${slug}`)
   if (route.includes('[')) throw new Error(`No static pages for ${route}`)

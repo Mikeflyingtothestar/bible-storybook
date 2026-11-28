@@ -19,6 +19,7 @@ export default function MeScreen() {
         </Txt>
         <Dashboard />
         <View style={{ gap: 8 }}>
+          <Nav href="/seasons" label="Seasons" />
           <Nav href="/learn" label="Learn" />
           <Nav href="/stories" label="Stories" />
           <Nav href="/bedtime" label="Sleep" />
