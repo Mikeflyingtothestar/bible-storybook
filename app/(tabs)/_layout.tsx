@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Wordmark } from '@/src/components/Motifs'
 import { Txt } from '@/src/components/ui'
-import { gratitudeStreak } from '@/src/journal/streak'
+import { gratitudeStreak, isPaused, streakLine } from '@/src/journal/streak'
 import { usePrefs } from '@/src/preferences/store'
 import { dayKey } from '@/src/teachings/daily'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
@@ -24,7 +24,10 @@ function Sidebar() {
   const { colors } = useAppTheme()
   const pathname = usePathname()
   const opened = usePrefs((state) => state.openedDays)
-  const streak = gratitudeStreak(opened, dayKey(new Date()))
+  const quietStreak = usePrefs((state) => state.quietStreak)
+  const pauseUntil = usePrefs((state) => state.pauseUntil)
+  const today = dayKey(new Date())
+  const streak = gratitudeStreak(opened, today)
   return (
     <View style={{ width: 232, borderRightWidth: 1, borderRightColor: colors.border, backgroundColor: colors.surface, padding: 18, gap: 18 }}>
       <Wordmark />
@@ -34,7 +37,7 @@ function Sidebar() {
         </View>
         <View>
           <Txt weight={700}>You</Txt>
-          <Txt size={13} color={colors.muted}>{streak === 0 ? 'No streak to keep' : streak === 1 ? '1 gentle day' : `${streak} gentle days`}</Txt>
+          <Txt size={13} color={colors.muted}>{streakLine(streak, quietStreak, isPaused(today, pauseUntil))}</Txt>
         </View>
       </View>
       {NAV.map((item) => {

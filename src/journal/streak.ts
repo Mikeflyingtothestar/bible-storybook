@@ -32,6 +32,21 @@ export function streakMessage(count: number): string {
   return `🔥 ${count}-day streak · keep it gentle`
 }
 
+export function pauseUntilDate(today: string, days = 3): string {
+  return shift(today, days)
+}
+
+export function isPaused(today: string, until: string): boolean {
+  return until !== '' && today <= until
+}
+
+/** Quiet hides the number. Pause holds the words still until the date passes. */
+export function streakLine(count: number, quiet: boolean, paused: boolean): string {
+  if (paused) return 'Streak paused. Come back when you are ready.'
+  if (quiet) return 'Today is enough.'
+  return streakMessage(count)
+}
+
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const
 
 export type WeekMark = { key: string; label: (typeof WEEK)[number]; opened: boolean; isToday: boolean }

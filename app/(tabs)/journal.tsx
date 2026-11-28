@@ -5,7 +5,7 @@ import { useAuth } from '@/src/auth/AuthProvider'
 import { usePrefs } from '@/src/preferences/store'
 import { AppBar, Button, Card, Column, Screen, Txt, fontSans } from '@/src/components/ui'
 import { saveGratitude, saveJournal } from '@/src/data/wellness'
-import { gratitudeStreak, streakMessage } from '@/src/journal/streak'
+import { gratitudeStreak, isPaused, pauseUntilDate, streakLine } from '@/src/journal/streak'
 import { dayKey } from '@/src/teachings/daily'
 import { useAppTheme } from '@/src/theme/ThemeProvider'
 
@@ -28,7 +28,12 @@ export default function JournalScreen() {
   const [dates, setDates] = useState<string[]>([])
   const [note, setNote] = useState<string | null>(null)
   const mood = usePrefs((state) => state.mood)
+  const quietStreak = usePrefs((state) => state.quietStreak)
+  const pauseUntil = usePrefs((state) => state.pauseUntil)
+  const setQuietStreak = usePrefs((state) => state.setQuietStreak)
+  const setPauseUntil = usePrefs((state) => state.setPauseUntil)
   const day = dayKey(new Date())
+  const paused = isPaused(day, pauseUntil)
   const prompt = PROMPTS[Number(day.slice(-2)) % PROMPTS.length] ?? PROMPTS[0]
 
   async function save() {
@@ -51,7 +56,13 @@ export default function JournalScreen() {
         <Txt size={34} weight={700} serif>
           A private page
         </Txt>
-        <Txt color={colors.muted}>{streakMessage(gratitudeStreak(dates, day))}</Txt>
+        <Txt color={colors.muted}>{streakLine(gratitudeStreak(dates, day), quietStreak, paused)}</Txt>
+        <Pressable accessibilityRole="button" accessibilityLabel={quietStreak ? 'Show the streak' : 'Hide the streak'} testID="quiet-streak" onPress={() => setQuietStreak(!quietStreak)} style={{ minHeight: 44, justifyContent: 'center' }}>
+          <Txt weight={700} color={colors.accent}>{quietStreak ? 'Show the streak' : 'Hide the streak'}</Txt>
+        </Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={paused ? 'End the pause' : 'Pause the streak for 3 days'} testID="pause-streak" onPress={() => setPauseUntil(paused ? '' : pauseUntilDate(day, 3))} style={{ minHeight: 44, justifyContent: 'center' }}>
+          <Txt weight={700} color={colors.accent}>{paused ? 'End the pause' : 'Pause for 3 days'}</Txt>
+        </Pressable>
         {mood ? <Txt weight={700}>Mood · {mood}</Txt> : null}
         <Card>
           <Txt weight={700}>{prompt}</Txt>
