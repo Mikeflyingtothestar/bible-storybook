@@ -4,6 +4,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
 import type { VersionCode } from '../bible/catalog'
+import type { PrayerItem } from '../prayer/list'
 import type { ThemePreference } from '../theme/tokens'
 
 export type DailyGoal = 5 | 10 | 15
@@ -44,6 +45,7 @@ type Preferences = {
   prayerMinutes: 2 | 5 | 10
   quietStreak: boolean
   pauseUntil: string
+  prayers: PrayerItem[]
   mood: 'calm' | 'grateful' | 'anxious' | 'sad' | 'tired' | 'hopeful' | null
   companionDay: string
   companionCount: number
@@ -67,6 +69,7 @@ type Preferences = {
   setPrayerMinutes: (prayerMinutes: 2 | 5 | 10) => void
   setQuietStreak: (quietStreak: boolean) => void
   setPauseUntil: (pauseUntil: string) => void
+  setPrayers: (prayers: PrayerItem[]) => void
   setMood: (mood: Preferences['mood']) => void
   noteCompanionAsk: (day: string) => void
 }
@@ -121,6 +124,7 @@ export const usePrefs = create<Preferences>()(
       prayerMinutes: 5,
       quietStreak: false,
       pauseUntil: '',
+      prayers: [],
       mood: null,
       companionDay: '',
       companionCount: 0,
@@ -153,6 +157,7 @@ export const usePrefs = create<Preferences>()(
       setPrayerMinutes: (prayerMinutes) => set({ prayerMinutes }),
       setQuietStreak: (quietStreak) => set({ quietStreak }),
       setPauseUntil: (pauseUntil) => set({ pauseUntil }),
+      setPrayers: (prayers) => set({ prayers }),
       setMood: (mood) => set({ mood }),
       noteCompanionAsk: (day) =>
         set((state) => ({
@@ -184,6 +189,7 @@ export const usePrefs = create<Preferences>()(
         prayerMinutes: state.prayerMinutes,
         quietStreak: state.quietStreak,
         pauseUntil: state.pauseUntil,
+        prayers: state.prayers,
         mood: state.mood,
         companionDay: state.companionDay,
         companionCount: state.companionCount,
