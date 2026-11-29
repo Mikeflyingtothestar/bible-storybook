@@ -15,11 +15,7 @@ Deno.serve(async (request) => {
   if (!data.user) return Response.json({ error: 'unauthorized' }, { status: 401 })
 
   return Response.json(
-    {
-      error: 'Child profiles are not available in this phase. Consent was checked and no account was created.',
-      consentAt: new Date().toISOString(),
-      parentId: data.user.id,
-    },
+    { error: 'Child profiles are not available in this phase. Consent was checked and no account was created.' },
     { status: 501 },
   )
 })
