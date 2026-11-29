@@ -1,1 +1,10 @@
-/* /index.html 200
+# Netlify only (GitHub Pages ignores this file).
+# The app is built with experiments.baseUrl = /bible-storybook, so every
+# script, asset and route lives under that prefix. Netlify serves dist/ at the
+# root, so strip the prefix and serve the real file.
+/                    /bible-storybook/   301!
+/bible-storybook     /bible-storybook/   301!
+/bible-storybook/*   /:splat             200
+
+# Anything else: single-page fallback.
+/*                   /index.html         200
