@@ -2,9 +2,14 @@
 # The app is built with experiments.baseUrl = /bible-storybook, so every
 # script, asset and route lives under that prefix. Netlify serves dist/ at the
 # root, so strip the prefix and serve the real file.
-/                    /bible-storybook/   301!
-/bible-storybook     /bible-storybook/   301!
-/bible-storybook/*   /:splat             200
+#
+# /bible-storybook and /bible-storybook/ are the same path after Netlify's
+# trailing-slash normalization. A 301 that only adds the slash redirects this
+# URL to itself. Serve the app in place instead.
+
+/                      /bible-storybook/   301!
+/bible-storybook       /index.html         200
+/bible-storybook/*     /:splat             200
 
 # Anything else: single-page fallback.
-/*                   /index.html         200
+/*                     /index.html         200
