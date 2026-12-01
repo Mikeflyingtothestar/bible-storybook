@@ -1,10 +1,14 @@
 # Netlify only (GitHub Pages ignores this file).
 # The app is built with experiments.baseUrl = /bible-storybook, so every
-# script, asset and route lives under that prefix. Netlify serves dist/ at the
-# root, so strip the prefix and serve the real file.
+# script, asset and route is requested under that prefix. Netlify publishes
+# dist/ at the site root, so those requests are rewritten onto the real files.
+#
+# Do not 301 /bible-storybook to /bible-storybook/ (or the reverse). Netlify
+# normalizes trailing slashes before matching, so those two paths are the same
+# rule and a forced 301 redirects the URL to itself.
 /                    /bible-storybook/   301!
-/bible-storybook     /bible-storybook/   301!
+/bible-storybook     /index.html         200
 /bible-storybook/*   /:splat             200
 
-# Anything else: single-page fallback.
+# Anything else: single-page fallback. Real files still win (no "!").
 /*                   /index.html         200
