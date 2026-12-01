@@ -5,4 +5,4 @@
 [build.environment]
   NODE_VERSION = "22"
   # Used by scripts/stamp-html.mjs for canonical, og:url and manifest links.
-  EXPO_PUBLIC_SITE_URL = "https://sfxbiblebook.netlify.app/bible-storybook"
+  EXPO_PUBLIC_SITE_URL = "https://biblemew.netlify.app/bible-storybook"
