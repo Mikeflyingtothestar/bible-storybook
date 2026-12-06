@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 const DIRECT = [
-  ['/pricing', 'Plans launching soon'],
+  ['/pricing', 'Still Waters Monthly'],
   ['/onboarding', 'What would help this week?'],
   ['/home', /Good morning|Good evening/],
   ['/sign-up', 'Create your account'],
